@@ -11,6 +11,9 @@ dist/
 .env.local
 .env.*.local
 
+# Local backups
+.backups/
+
 # Logs & OS artifacts
 *.log
 npm-debug.log*

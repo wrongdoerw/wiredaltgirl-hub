@@ -25,7 +25,7 @@ function renderBackticks(text: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="border border-[#7C3AED]/40 bg-[#7C3AED]/15 px-1 py-0.5 font-mono text-[0.9em] text-[#F1F5F9]"
+          className="rounded-[2px] border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 font-mono text-[0.9em] text-violet-100"
         >
           {part.slice(1, -1)}
         </code>
@@ -43,15 +43,15 @@ export function HelpView({
   const { t } = useLocale();
 
   return (
-    <div className="border border-[#7C3AED]/50 bg-[#070709] p-4 sm:p-5">
-      <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-[#9333EA]">
+    <div className="rounded-[2px] border border-violet-500/35 bg-[#100C1D] p-4 sm:p-5">
+      <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
         {t.terminal.helpTitle}
       </div>
       <div className="space-y-2 font-mono text-xs">
         {BUILTIN_COMMANDS.map((cmd) => (
           <div
             key={cmd}
-            className="flex flex-col gap-1 border-b border-white/5 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-4"
+            className="flex flex-col gap-1 border-b border-violet-500/15 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-4"
           >
             <button
               type="button"
@@ -60,7 +60,7 @@ export function HelpView({
             >
               {cmd}
             </button>
-            <span className="font-sans text-sm text-[#94A3B8]">
+            <span className="font-sans text-sm text-slate-300/90">
               {t.terminal.commands[cmd]}
             </span>
           </div>
@@ -78,12 +78,12 @@ export function ProjectsView({
   const { t } = useLocale();
 
   return (
-    <div className="space-y-3 border border-[#7C3AED]/50 bg-[#070709] p-4 sm:p-5">
-      <div className="space-y-1 border-b border-white/10 pb-3">
-        <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#9333EA]">
+    <div className="space-y-3 rounded-[2px] border border-violet-500/35 bg-[#100C1D] p-4 sm:p-5">
+      <div className="space-y-1 border-b border-violet-500/20 pb-3">
+        <div className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
           {t.projects.header}
         </div>
-        <p className="text-sm text-[#94A3B8]">{t.projects.subtitle}</p>
+        <p className="text-sm text-slate-400">{t.projects.subtitle}</p>
       </div>
 
       <div className="space-y-3">
@@ -94,28 +94,28 @@ export function ProjectsView({
           return (
             <div
               key={project.slug}
-              className="border border-white/10 bg-[#0D0D12] p-3.5 transition-colors hover:border-[#7C3AED]/60"
+              className="rounded-[2px] border border-violet-500/20 bg-[#080611]/90 p-3.5 transition-colors hover:border-rose-500/45"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm">
-                  <span className="text-[#94A3B8]">{project.index} //</span>
-                  <span className="font-semibold text-[#F1F5F9]">
+                  <span className="text-violet-400/80">{project.index} //</span>
+                  <span className="font-semibold text-slate-100">
                     {project.title}
                   </span>
                 </div>
 
                 <span
-                  className={`border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-widest ${
+                  className={`rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-widest ${
                     isLive
-                      ? 'border-[#E11D48] bg-[#E11D48]/15 text-[#FF1E42]'
-                      : 'border-[#7C3AED] bg-[#7C3AED]/15 text-[#9333EA]'
+                      ? 'border-rose-500/60 bg-rose-500/15 text-rose-200'
+                      : 'border-violet-500/50 bg-violet-500/15 text-violet-200'
                   }`}
                 >
                   [{project.status}]
                 </span>
               </div>
 
-              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-2 text-sm leading-relaxed text-slate-300/85">
                 {project.summary}
               </p>
 
@@ -124,7 +124,7 @@ export function ProjectsView({
                   {project.stack.map((item) => (
                     <span
                       key={item}
-                      className="border border-white/10 bg-[#070709] px-1.5 py-0.5 font-mono text-[10px] text-[#94A3B8]"
+                      className="rounded-[2px] border border-violet-500/20 bg-[#100C1D] px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
                     >
                       {item}
                     </span>
@@ -136,7 +136,7 @@ export function ProjectsView({
                     <button
                       type="button"
                       onClick={() => onRunCommand(linkedCommand)}
-                      className="cursor-pointer border border-[#7C3AED]/60 px-2.5 py-1 font-mono text-[11px] text-[#F1F5F9] transition-colors hover:border-[#9333EA] hover:bg-[#7C3AED]/15"
+                      className="cursor-pointer rounded-[2px] border border-violet-500/45 px-2.5 py-1 font-mono text-[11px] text-slate-100 transition-colors hover:border-violet-400 hover:bg-violet-500/20"
                     >
                       [ {t.projects.inspectAction} ]
                     </button>
@@ -146,7 +146,7 @@ export function ProjectsView({
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="border border-[#E11D48]/70 px-2.5 py-1 font-mono text-[11px] text-[#F1F5F9] transition-colors hover:bg-[#E11D48]/20"
+                      className="rounded-[2px] border border-rose-500/60 px-2.5 py-1 font-mono text-[11px] text-slate-100 transition-colors hover:bg-rose-500/20"
                     >
                       [ {t.projects.openAction} ]
                     </a>
@@ -165,42 +165,42 @@ export function LabsView() {
   const { t } = useLocale();
 
   return (
-    <div className="space-y-3 border border-[#7C3AED]/50 bg-[#070709] p-4 sm:p-5">
-      <div className="space-y-1 border-b border-white/10 pb-3">
-        <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#9333EA]">
+    <div className="space-y-3 rounded-[2px] border border-violet-500/35 bg-[#100C1D] p-4 sm:p-5">
+      <div className="space-y-1 border-b border-violet-500/20 pb-3">
+        <div className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
           {t.labs.header}
         </div>
-        <p className="text-sm text-[#94A3B8]">{t.labs.subtitle}</p>
+        <p className="text-sm text-slate-400">{t.labs.subtitle}</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
         {t.labs.items.map((lab) => (
           <div
             key={lab.id}
-            className="flex flex-col justify-between border border-white/10 bg-[#0D0D12] p-3.5"
+            className="flex flex-col justify-between rounded-[2px] border border-violet-500/20 bg-[#080611]/90 p-3.5 transition-colors hover:border-violet-400/50"
           >
             <div>
               <div className="flex items-center justify-between gap-2 font-mono text-xs">
-                <span className="text-[#94A3B8]">{lab.id}</span>
+                <span className="text-slate-400">{lab.id}</span>
                 <span
-                  className={`border px-1.5 py-0.5 text-[10px] font-semibold tracking-wider ${
+                  className={`rounded-[2px] border px-1.5 py-0.5 text-[10px] font-semibold tracking-wider ${
                     lab.status === 'WIP'
-                      ? 'border-[#E11D48]/70 text-[#FF1E42]'
-                      : 'border-[#7C3AED]/70 text-[#9333EA]'
+                      ? 'border-rose-500/60 bg-rose-500/15 text-rose-200'
+                      : 'border-violet-500/50 bg-violet-500/15 text-violet-200'
                   }`}
                 >
                   [{lab.status}]
                 </span>
               </div>
-              <h3 className="mt-2 font-mono text-sm font-semibold text-[#F1F5F9]">
+              <h3 className="mt-2 font-mono text-sm font-semibold text-slate-100">
                 {lab.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-300/85">
                 {lab.summary}
               </p>
             </div>
 
-            <div className="mt-3 border-t border-white/10 pt-2 font-mono text-[11px] text-[#9333EA]">
+            <div className="mt-3 border-t border-violet-500/15 pt-2 font-mono text-[11px] text-violet-300">
               {lab.focus}
             </div>
           </div>
@@ -229,25 +229,25 @@ export function WhoamiView() {
   ] as const;
 
   return (
-    <div className="space-y-4 border border-[#7C3AED]/50 bg-[#070709] p-4 sm:p-5">
-      <div className="border-b border-white/10 pb-3">
-        <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#9333EA]">
+    <div className="space-y-4 rounded-[2px] border border-violet-500/35 bg-[#100C1D] p-4 sm:p-5">
+      <div className="border-b border-violet-500/20 pb-3">
+        <div className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
           {t.identity.header}
         </div>
-        <div className="mt-1 font-mono text-sm font-semibold text-[#F1F5F9]">
-          wiredaltgirl — <span className="text-[#E11D48]">{t.identity.role}</span>
+        <div className="mt-1 font-mono text-sm font-semibold text-slate-100">
+          wiredaltgirl — <span className="text-rose-400">{t.identity.role}</span>
         </div>
       </div>
 
-      <div className="space-y-2.5 text-sm leading-relaxed text-[#F1F5F9]/90">
+      <div className="space-y-2.5 text-sm leading-relaxed text-slate-200/90">
         {t.identity.bio.map((paragraph, idx) => (
           <p key={idx}>{paragraph}</p>
         ))}
       </div>
 
       {/* Grouped Stack (No fake percentage bars) */}
-      <div className="space-y-2.5 border-t border-white/10 pt-3">
-        <div className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+      <div className="space-y-2.5 border-t border-violet-500/20 pt-3">
+        <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
           {t.identity.stackHeader}
         </div>
         <div className="space-y-2">
@@ -256,14 +256,14 @@ export function WhoamiView() {
               key={row.label}
               className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3"
             >
-              <span className="w-40 shrink-0 font-mono text-xs text-[#94A3B8]">
+              <span className="w-40 shrink-0 font-mono text-xs text-slate-400">
                 {row.label}:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {row.items.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-[#7C3AED]/45 bg-[#0D0D12] px-2 py-0.5 font-mono text-[11px] text-[#F1F5F9]"
+                    className="rounded-[2px] border border-violet-500/35 bg-[#080611] px-2 py-0.5 font-mono text-[11px] text-violet-100"
                   >
                     {tech}
                   </span>
@@ -274,9 +274,9 @@ export function WhoamiView() {
         </div>
       </div>
 
-      {/* Direct Contacts */}
-      <div className="space-y-2 border-t border-white/10 pt-3 font-mono text-xs">
-        <div className="text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+      {/* Direct Channels */}
+      <div className="space-y-2 border-t border-violet-500/20 pt-3 font-mono text-xs">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
           {t.identity.contactsHeader}
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -284,7 +284,7 @@ export function WhoamiView() {
             href={SITE_CONFIG.links.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-white/15 bg-[#0D0D12] px-3 py-1.5 text-[#F1F5F9] transition-colors hover:border-[#E11D48] hover:text-[#FF1E42]"
+            className="rounded-[2px] border border-violet-500/35 bg-[#080611] px-3 py-1.5 text-slate-100 transition-colors hover:border-rose-500/70 hover:text-rose-200"
           >
             {t.identity.githubLabel}: {SITE_CONFIG.links.githubHandle} ↗
           </a>
@@ -292,11 +292,11 @@ export function WhoamiView() {
             href={SITE_CONFIG.links.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-white/15 bg-[#0D0D12] px-3 py-1.5 text-[#F1F5F9] transition-colors hover:border-[#9333EA] hover:text-[#9333EA]"
+            className="rounded-[2px] border border-violet-500/35 bg-[#080611] px-3 py-1.5 text-slate-100 transition-colors hover:border-violet-400 hover:text-violet-200"
           >
             {t.identity.telegramLabel}: {SITE_CONFIG.links.telegramHandle} ↗
           </a>
-          <span className="border border-white/10 bg-[#0D0D12] px-3 py-1.5 text-[#94A3B8]">
+          <span className="rounded-[2px] border border-violet-500/20 bg-[#080611] px-3 py-1.5 text-slate-400">
             {t.identity.nodeLabel}: {SITE_CONFIG.nodeProvider}
           </span>
         </div>
@@ -315,17 +315,17 @@ export function UnknownCommandView({
   const { t } = useLocale();
 
   return (
-    <div className="border border-[#E11D48]/60 bg-[#E11D48]/10 px-4 py-3 font-mono text-xs">
+    <div className="rounded-[2px] border border-rose-500/50 bg-rose-500/10 px-4 py-3 font-mono text-xs">
       <div className="text-[#FF1E42]">
         {t.terminal.unknownCommandPrefix}{' '}
-        <span className="font-semibold text-[#F1F5F9]">{rawCommand}</span>
+        <span className="font-semibold text-slate-100">{rawCommand}</span>
       </div>
-      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[#94A3B8]">
+      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-slate-300">
         <span>{renderBackticks(t.terminal.unknownCommandHint)}</span>
         <button
           type="button"
           onClick={onRunHelp}
-          className="cursor-pointer border border-[#E11D48]/60 bg-[#070709] px-2 py-0.5 text-[11px] text-[#F1F5F9] hover:border-[#FF1E42] hover:bg-[#E11D48]/20"
+          className="cursor-pointer rounded-[2px] border border-rose-500/60 bg-[#080611] px-2 py-0.5 text-[11px] text-slate-100 hover:border-[#FF1E42] hover:bg-rose-500/20"
         >
           [ help ]
         </button>
@@ -337,7 +337,7 @@ export function UnknownCommandView({
 export function ClearedView() {
   const { t } = useLocale();
   return (
-    <div className="border border-white/10 bg-[#070709] px-4 py-3 font-mono text-xs text-[#94A3B8]">
+    <div className="rounded-[2px] border border-violet-500/25 bg-[#100C1D] px-4 py-3 font-mono text-xs text-slate-300">
       {renderBackticks(t.terminal.clearedNotice)}
     </div>
   );

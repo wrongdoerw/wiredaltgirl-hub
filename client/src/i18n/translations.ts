@@ -37,6 +37,7 @@ export interface Dictionary {
   nav: Record<NavTabId, string>;
   terminal: {
     windowTitle: string;
+    ttyTag: string;
     manifesto: string;
     inputPlaceholder: string;
     inputAriaLabel: string;
@@ -59,6 +60,7 @@ export interface Dictionary {
   };
   flagship: {
     badge: string;
+    liveTag: string;
     title: string;
     subtitle: string;
     description: string;
@@ -104,6 +106,7 @@ export interface Dictionary {
   sidebar: {
     artTitle: string;
     artCaption: string;
+    artSubcaption: string;
     telemetryTitle: string;
     upstreamLabel: string;
     statusLabel: string;
@@ -113,6 +116,17 @@ export interface Dictionary {
     nodeBadgeLabel: string;
     lastCheckedLabel: string;
     refreshCta: string;
+    topologyLabels: {
+      client: string;
+      edge: string;
+      poker: string;
+      sockets: string;
+    };
+    dspTitle: string;
+    synthOffCta: string;
+    synthOnCta: string;
+    dspModeIdle: string;
+    dspModeAudio: string;
     quickLinksTitle: string;
     statuses: {
       online: string;
@@ -121,18 +135,13 @@ export interface Dictionary {
       checking: string;
     };
   };
-  phase2Reserved: {
-    artPlaceholder: string;
-    telemetryPlaceholder: string;
-    badge: string;
-  };
 }
 
 export const TRANSLATIONS: Record<Locale, Dictionary> = {
   ru: {
     meta: {
       localeLabel: 'RU / EN',
-      onlineBadge: 'ONLINE // MSK-1',
+      onlineBadge: 'СИНХРОНИЗАЦИЯ С WIRED // MSK-1',
       clockLabel: 'UTC',
     },
     nav: {
@@ -143,69 +152,71 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
     },
     terminal: {
       windowTitle: '◆ sys // wiredaltgirl.xyz — interactive_shell',
+      ttyTag: 'TTY-07',
       manifesto:
-        'Личный R&D-хаб: реальные веб-сервисы, realtime-архитектура и прикладные эксперименты.',
-      inputPlaceholder: 'Введите команду (help, poker, projects, labs, whoami, clear)...',
+        'Ночные эксперименты на стыке real-time систем и эстетики ранней Сети.',
+      inputPlaceholder: 'введите команду (help, poker, projects, labs, whoami, clear)...',
       inputAriaLabel: 'Командная строка терминала',
-      quickCommandsLabel: 'БЫСТРЫЕ КОМАНДЫ:',
-      autocompleteHint: 'Tab — автодополнение · ↑↓ — история',
+      quickCommandsLabel: 'КОМАНДЫ:',
+      autocompleteHint: 'Tab — дополнить · ↑↓ — история',
       runButtonLabel: 'ВВОД ↵',
-      entriesCountLabel: 'ЗАПИСЕЙ',
-      unknownCommandPrefix: 'Неизвестная команда:',
-      unknownCommandHint: 'Введите `help`, чтобы увидеть список доступных команд.',
-      clearedNotice: 'История терминала очищена. Введите `help` или `poker`.',
-      helpTitle: 'ДОСТУПНЫЕ КОМАНДЫ:',
+      entriesCountLabel: 'ЛОГ',
+      unknownCommandPrefix: 'Команда не найдена:',
+      unknownCommandHint: 'Наберите `help`, чтобы открыть индекс доступных команд.',
+      clearedNotice: 'Буфер оболочки очищен. Наберите `poker` или `help`.',
+      helpTitle: 'ИНДЕКС КОМАНД ОБОЛОЧКИ:',
       commands: {
-        help: 'Показать список команд и краткую справку',
-        poker: 'Флагманский проект: planningpoker.wiredaltgirl.xyz + живая телеметрия',
-        projects: 'Реестр запущенных сервисов и текущих разработок',
-        labs: 'Экспериментальные R&D-идеи в работе и в очереди',
-        whoami: 'Коротко об авторе, рабочем стеке и контактах',
-        clear: 'Очистить вывод терминала',
+        help: 'Справка и список команд текущей сессии',
+        poker: 'Активный узел: planningpoker.wiredaltgirl.xyz + живая телеметрия',
+        projects: 'Реестр развёрнутых узлов и активных сборок',
+        labs: 'Незавершённые прототипы и ночные R&D-наброски',
+        whoami: 'Кто за консолью, рабочий инструментарий и прямые каналы связи',
+        clear: 'Сбросить буфер вывода терминала',
       },
     },
     flagship: {
-      badge: 'FLAGSHIP // LIVE SYSTEM',
+      badge: 'УЗЕЛ 01 // АКТИВНАЯ СИСТЕМА',
+      liveTag: 'LIVE',
       title: 'planningpoker.wiredaltgirl.xyz',
-      subtitle: 'Realtime Scrum Planning Poker с серверной проверкой состояния',
+      subtitle: 'Real-time Scrum Planning Poker с серверной авторитативностью',
       description:
-        'Инструмент оценки задач в реальном времени без регистрации и лишнего шума. Вся логика раунда, скрытия голосов и таймеров живёт на сервере — клиент получает ровно те данные, которые разрешены на текущем этапе.',
-      highlightsTitle: 'КЛЮЧЕВЫЕ ИНЖЕНЕРНЫЕ РЕШЕНИЯ:',
+        'Комнаты для командной оценки без регистраций, трекеров и лишних экранов. Вся машина состояний раунда, скрытие карт и таймеры живут на сервере — браузер получает только очищенную проекцию.',
+      highlightsTitle: 'ИНЖЕНЕРНЫЕ ДЕТАЛИ:',
       highlights: [
-        'Zero Vote Leakage — до вскрытия карт сервер никогда не отправляет значения голосов в сокет, только флаг `hasVoted`.',
-        'Server-Authoritative Auto-Reveal — автоматическое вскрытие и расчёт статистики выполняются строго на бэкенде.',
-        'Simulated Demo Bots — локальные боты для одиночного тестирования с гарантированной очисткой таймеров при выходе.',
-        'SVG QR Invites — генерация векторного QR-кода приглашения без тяжёлых сторонних зависимостей.',
-        'Session Round History — фиксация итогов раундов в рамках сессии с быстрым сбросом на следующий тикет.',
+        'Zero Vote Leakage — до вскрытия сервер физически не шлёт значения голосов в сокет, только булевый маркер `hasVoted`.',
+        'Server-Authoritative Auto-Reveal — авто-вскрытие и статистика раунда считаются строго на бэкенде.',
+        'Simulated Demo Bots — локальные боты для одиночной обкатки с гарантированной зачисткой таймеров.',
+        'SVG QR Invites — векторный QR-инвайт на лету без тяжёлых клиентских библиотек.',
+        'Session Round History — лента завершённых раундов в рамках сессии с мгновенным сбросом на следующую задачу.',
       ],
       openLiveCta: '[ ОТКРЫТЬ ПРИЛОЖЕНИЕ ↗ ]',
       archNotesOpenCta: '[ АРХИТЕКТУРА ]',
       archNotesCloseCta: '[ СКРЫТЬ АРХИТЕКТУРУ ]',
-      archSectionTitle: 'ТЕХНИЧЕСКИЙ РАЗБОР // VOTE HIDING & RECONNECT GRACE',
+      archSectionTitle: 'ЗАМЕТКИ ПО ПРОТОКОЛУ // VOTE HIDING & RECONNECT GRACE',
       archNotes: [
         {
-          heading: '1. Серверная проекция состояния (Zero Vote Leakage)',
-          body: 'Пока раунд находится в фазе голосования, комната хранит реальные карты только в памяти сервера. В событиях Socket.IO рассылается очищенная проекция: клиент видит список участников и булевый статус `hasVoted`, поэтому подсмотреть чужую оценку через DevTools или перехват WebSocket-фреймов невозможно.',
+          heading: '1. Серверная проекция (Zero Vote Leakage)',
+          body: 'Пока раунд открыт, выбранные карты хранятся исключительно в памяти сервера. В события Socket.IO уходит очищенная проекция: список участников и флаг `hasVoted`. Ни DevTools, ни перехват WebSocket-фреймов не покажут чужую оценку до официального вскрытия.',
         },
         {
           heading: '2. Grace-период при переподключении (Reconnect Grace)',
-          body: 'Краткий обрыв сети на мобильном или перезагрузка вкладки не выкидывают участника мгновенно. Сервер переводит слот в временное состояние ожидания с таймером очистки: если клиент возвращается с тем же токеном сессии в пределах окна, его голос и роль бесшовно восстанавливаются; по истечении таймера слот освобождается, а авто-вскрытие пересчитывается.',
+          body: 'Мобильный дроп сети или F5 не выкидывают участника из комнаты мгновенно. Сервер переводит слот в режим ожидания с ограниченным таймером: при возврате с тем же токеном сессии голос и роль восстанавливаются без швов, а по истечении окна слот освобождается и авто-вскрытие пересчитывается.',
         },
         {
-          heading: '3. Контроль жизненного цикла демо-ботов',
-          body: 'Каждый имитированный бот привязан к идентификатору комнаты и реестру активных `setTimeout`. При ручном сбросе раунда, отключении ботов или удалении пустой комнаты все отложенные таймеры отменяются, исключая утечки памяти и фантомные события.',
+          heading: '3. Детерминированная очистка таймеров демо-ботов',
+          body: 'Каждый имитированный бот привязан к реестру активных `setTimeout` своей комнаты. При сбросе раунда, отключении ботов или удалении пустой комнаты все отложенные таймеры немедленно отменяются — никаких утечек и фантомных голосов.',
         },
       ],
       liveMetricStatus: 'СТАТУС',
-      liveMetricLatency: 'ЗАДЕРЖКА',
+      liveMetricLatency: 'ПИНГ',
       liveMetricRooms: 'КОМНАТЫ',
-      liveMetricConnections: 'WS-СЕССИИ',
+      liveMetricConnections: 'СОКЕТЫ',
     },
     projects: {
-      header: 'РЕЕСТР ПРОЕКТОВ // INDEX',
-      subtitle: 'Рабочие системы в продакшене и активные сборки.',
+      header: 'ИНДЕКС УЗЛОВ // DEPLOYMENTS',
+      subtitle: 'Живые системы в сети и сборки в активной работе.',
       openAction: 'ОТКРЫТЬ ↗',
-      inspectAction: 'ПОДРОБНЕЕ',
+      inspectAction: 'РАЗВЕРНУТЬ',
       items: [
         {
           index: '01',
@@ -213,7 +224,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'planningpoker.wiredaltgirl.xyz',
           status: 'LIVE',
           summary:
-            'Realtime Planning Poker на Socket.IO и строгом TypeScript: скрытие голосов на уровне сервера, grace-реконнект, демо-боты и QR-инвайты.',
+            'Real-time Planning Poker на Socket.IO и строгом TypeScript: скрытие голосов на сервере, reconnect grace, демо-боты и SVG QR-инвайты.',
           stack: ['Node.js', 'Express', 'Socket.IO', 'TypeScript', 'React', 'Tailwind', 'Zod'],
           url: 'https://planningpoker.wiredaltgirl.xyz',
           command: 'poker',
@@ -224,7 +235,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'wiredaltgirl.xyz',
           status: 'LIVE',
           summary:
-            'Этот R&D-хаб: гибридный CLI-интерфейс в эстетике Wired OS, двуязычность RU/EN и кэшируемый бэкенд-прокси живой телеметрии.',
+            'Эта консоль: оболочка Wired OS с гибридным CLI, процедурной сетевой графикой, Web Audio синтезом и кэшируемым прокси телеметрии.',
           stack: ['Node.js', 'Express 5', 'TypeScript', 'React', 'Vite', 'Tailwind'],
           url: 'https://wiredaltgirl.xyz',
           command: 'whoami',
@@ -235,7 +246,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'next_experiment',
           status: 'WIP',
           summary:
-            'Следующий прикладной микросервис в проработке: фокус на наблюдаемости, минимальной задержке и чистом протоколе обмена.',
+            'Следующий сетевой микросервис на стадии проектирования: минимальный оверхед, чистый бинарный/JSON-протокол и живая телеметрия.',
           stack: ['TypeScript', 'WebSockets', 'Telemetry'],
           command: 'labs',
         },
@@ -243,14 +254,14 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
     },
     labs: {
       header: 'ЛАБОРАТОРИЯ // R&D PIPELINE',
-      subtitle: 'Прототипы и исследовательские заметки без битых ссылок — всё в статусе разработки или планирования.',
+      subtitle: 'Ночные прототипы и идеи в очереди — без мёртвых ссылок, только честные статусы.',
       items: [
         {
           id: 'LAB-01',
           title: 'edge-telemetry-probe',
           status: 'WIP',
           summary:
-            'Лёгкий демон для сбора p50/p95 задержек по HTTP и WebSocket-эндпоинтам личных сервисов с историей в кольцевом буфере.',
+            'Компактный демон для замера p50/p95 задержек HTTP и WebSocket на личных узлах с хранением истории в кольцевом буфере.',
           focus: 'Observability / Low-overhead Node',
         },
         {
@@ -258,7 +269,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'crdt-scratchpad',
           status: 'PLANNED',
           summary:
-            'Минималистичный совместный текстовый буфер для быстрых инженерных заметок с офлайн-слиянием и одноразовыми комнатами.',
+            'Эфемерный совместный текстовый буфер для быстрых инженерных черновиков с офлайн-слиянием и автоудалением комнат.',
           focus: 'CRDT / Conflict-free Sync',
         },
         {
@@ -266,60 +277,67 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'wired-svg-synth',
           status: 'PLANNED',
           summary:
-            'Процедурный генератор векторных схем, сигнальных сеток и ASCII-диаграмм для технической документации и интерфейсов.',
+            'Процедурный генератор векторных топологий, линий электропередач и осциллограмм для веба и технической документации.',
           focus: 'Procedural SVG / Creative Coding',
         },
       ],
     },
     identity: {
       header: 'ИДЕНТИЧНОСТЬ // WHOAMI',
-      role: 'Full-Stack Engineer & Creative Technologist',
+      role: 'Full-Stack Engineer // Creative Technologist',
       bio: [
-        'Проектирую и довожу до продакшена небольшие, быстрые и предсказуемые веб-системы: от протокола на сервере до отзывчивого интерфейса.',
-        'Предпочитаю явную серверную авторитативность, строгую типизацию, минимальный вес бандла и интерфейсы, в которых визуальный стиль помогает читать данные, а не мешает им.',
+        'Собираю компактные, живучие веб-системы от сокетного протокола до последнего пикселя интерфейса — без раздутых фреймворков и лишних абстракций.',
+        'Люблю серверную авторитативность, строгий TypeScript, честную телеметрию и тёмные интерфейсы, вдохновлённые эпохой раннего веба и Wired.',
       ],
-      stackHeader: 'РАБОЧИЙ СТЕК (БЕЗ ПРОЦЕНТОВ):',
+      stackHeader: 'ИНСТРУМЕНТАРИЙ (БЕЗ ФЕЙКОВЫХ ПРОЦЕНТОВ):',
       stackCategories: {
         backend: 'Backend & Realtime',
-        frontend: 'Frontend & UI',
+        frontend: 'Frontend & Visuals',
         infra: 'Infra & Runtime',
       },
-      contactsHeader: 'КАНАЛЫ СВЯЗИ:',
+      contactsHeader: 'ПРЯМЫЕ КАНАЛЫ:',
       githubLabel: 'GitHub',
       telegramLabel: 'Telegram',
-      nodeLabel: 'Узел деплоя',
+      nodeLabel: 'Узел',
     },
     sidebar: {
-      artTitle: 'art // wired_node.asc',
-      artCaption: 'SIGNAL LAYER // 60FPS VECTOR WIREFRAME',
-      telemetryTitle: 'net // live_telemetry',
+      artTitle: '◆ art // wired_wireframe.asc',
+      artCaption: 'CLOSE THE WORLD // OPEN THE NEXT',
+      artSubcaption: 'СЛОЙ 07 · ЛИНИИ ЭЛЕКТРОПЕРЕДАЧ',
+      telemetryTitle: '◆ net // live_telemetry',
       upstreamLabel: 'АПСТРИМ',
-      statusLabel: 'СОСТОЯНИЕ',
+      statusLabel: 'СТАТУС',
       latencyLabel: 'ПИНГ',
-      roomsLabel: 'АКТИВНЫЕ КОМНАТЫ',
-      connectionsLabel: 'WS-ПОДКЛЮЧЕНИЯ',
+      roomsLabel: 'КОМНАТЫ',
+      connectionsLabel: 'СОКЕТЫ',
       nodeBadgeLabel: 'УЗЕЛ',
       lastCheckedLabel: 'ПРОВЕРЕНО',
       refreshCta: '[ ОБНОВИТЬ ]',
-      quickLinksTitle: 'БЫСТРЫЕ ССЫЛКИ',
+      topologyLabels: {
+        client: 'CLI',
+        edge: 'MSK-1',
+        poker: 'POKER',
+        sockets: 'WS',
+      },
+      dspTitle: '◆ dsp // signal_freq.bin',
+      synthOffCta: '[ СИНТ: ВЫКЛ ]',
+      synthOnCta: '[ СИНТ: ВКЛ ]',
+      dspModeIdle: 'НЕСУЩАЯ // ВИЗУАЛИЗАЦИЯ 60FPS',
+      dspModeAudio: 'WEB AUDIO // 55HZ HUM + FFT',
+      quickLinksTitle: 'ПРЯМЫЕ УЗЛЫ',
       statuses: {
         online: 'ONLINE',
         degraded: 'DEGRADED',
         offline: 'OFFLINE',
-        checking: 'ПРОВЕРКА...',
+        checking: 'СИНХРО...',
       },
-    },
-    phase2Reserved: {
-      badge: 'PHASE 3 // SLOT RESERVED',
-      artPlaceholder: 'Векторная сцена wired_node.asc (60fps) будет подключена в Фазе 3.',
-      telemetryPlaceholder: 'Панель live-телеметрии и быстрых ссылок будет подключена в Фазе 3.',
     },
   },
 
   en: {
     meta: {
       localeLabel: 'RU / EN',
-      onlineBadge: 'ONLINE // MSK-1',
+      onlineBadge: 'SYNCED TO THE WIRED // MSK-1',
       clockLabel: 'UTC',
     },
     nav: {
@@ -330,67 +348,69 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
     },
     terminal: {
       windowTitle: '◆ sys // wiredaltgirl.xyz — interactive_shell',
+      ttyTag: 'TTY-07',
       manifesto:
-        'Personal R&D hub: live web systems, realtime architecture, and focused engineering experiments.',
-      inputPlaceholder: 'Type a command (help, poker, projects, labs, whoami, clear)...',
+        'Late-night experiments at the intersection of real-time systems and early Net aesthetics.',
+      inputPlaceholder: 'type a command (help, poker, projects, labs, whoami, clear)...',
       inputAriaLabel: 'Interactive terminal command input',
-      quickCommandsLabel: 'QUICK COMMANDS:',
+      quickCommandsLabel: 'COMMANDS:',
       autocompleteHint: 'Tab to autocomplete · ↑↓ history',
       runButtonLabel: 'RUN ↵',
-      entriesCountLabel: 'ENTRIES',
-      unknownCommandPrefix: 'Unknown command:',
-      unknownCommandHint: 'Type `help` to list available commands.',
-      clearedNotice: 'Terminal history cleared. Run `help` or `poker`.',
-      helpTitle: 'AVAILABLE COMMANDS:',
+      entriesCountLabel: 'LOG',
+      unknownCommandPrefix: 'Command not found:',
+      unknownCommandHint: 'Run `help` to inspect the command index.',
+      clearedNotice: 'Shell buffer cleared. Run `poker` or `help`.',
+      helpTitle: 'SHELL COMMAND INDEX:',
       commands: {
-        help: 'List available commands and usage notes',
-        poker: 'Flagship project: planningpoker.wiredaltgirl.xyz + live telemetry',
-        projects: 'Index of live deployments and active builds',
-        labs: 'Experimental R&D pipeline (WIP and planned)',
-        whoami: 'Concise engineering profile, stack, and contact links',
-        clear: 'Clear terminal output history',
+        help: 'Display session command index and shortcuts',
+        poker: 'Active node: planningpoker.wiredaltgirl.xyz + live telemetry',
+        projects: 'Registry of deployed systems and active builds',
+        labs: 'Unfinished prototypes and late-night R&D sketches',
+        whoami: 'Operator notes, working toolchain, and direct channels',
+        clear: 'Clear terminal output buffer',
       },
     },
     flagship: {
-      badge: 'FLAGSHIP // LIVE SYSTEM',
+      badge: 'NODE 01 // ACTIVE SYSTEM',
+      liveTag: 'LIVE',
       title: 'planningpoker.wiredaltgirl.xyz',
-      subtitle: 'Server-authoritative realtime Scrum Planning Poker',
+      subtitle: 'Server-authoritative real-time Scrum Planning Poker',
       description:
-        'Zero-signup realtime estimation tool built for low-friction engineering sessions. Round state, vote masking, and reveal timers live strictly on the server so clients only ever receive data permitted for the active phase.',
-      highlightsTitle: 'KEY ARCHITECTURAL HIGHLIGHTS:',
+        'Zero-signup estimation rooms stripped of bloat and tracking noise. Round state machines, vote masking, and reveal timers run exclusively on the server—browsers only ever receive sanitized projections.',
+      highlightsTitle: 'ENGINEERING NOTES:',
       highlights: [
-        'Zero Vote Leakage — before reveal, raw vote values never leave the server; clients only receive a boolean `hasVoted` marker.',
-        'Server-Authoritative Auto-Reveal — consensus reveal and round summaries are computed exclusively on the backend.',
+        'Zero Vote Leakage — unrevealed vote values never leave server memory; sockets only emit a boolean `hasVoted` signal.',
+        'Server-Authoritative Auto-Reveal — consensus reveal and round statistics are calculated strictly on the backend.',
         'Simulated Demo Bots — built-in bots for solo testing with deterministic timer cleanup on room reset or teardown.',
-        'SVG QR Invites — crisp inline vector QR invites generated without bloated client dependencies.',
-        'Session Round History — in-session log of completed estimation rounds with instant reset for the next ticket.',
+        'SVG QR Invites — inline vector QR codes generated on the fly with zero bloated client libraries.',
+        'Session Round History — live in-session round log with instant reset for the next ticket.',
       ],
       openLiveCta: '[ OPEN LIVE APP ↗ ]',
       archNotesOpenCta: '[ ARCHITECTURE NOTES ]',
       archNotesCloseCta: '[ HIDE ARCHITECTURE ]',
-      archSectionTitle: 'TECHNICAL BREAKDOWN // VOTE HIDING & RECONNECT GRACE',
+      archSectionTitle: 'PROTOCOL BREAKDOWN // VOTE HIDING & RECONNECT GRACE',
       archNotes: [
         {
-          heading: '1. Server-Side State Projection (Zero Vote Leakage)',
-          body: 'During the voting phase, raw selections stay strictly in server memory. Socket.IO broadcasts a sanitized projection containing participant metadata and a boolean `hasVoted` flag—inspecting DevTools or WebSocket frames cannot leak unrevealed votes.',
+          heading: '1. Server-Side Projection (Zero Vote Leakage)',
+          body: 'While voting is open, raw cards remain strictly in server memory. Socket.IO broadcasts a sanitized view containing participant metadata and a boolean `hasVoted` flag—neither DevTools nor WebSocket frame inspection can leak unrevealed votes.',
         },
         {
           heading: '2. Reconnect Grace Periods',
-          body: 'Brief mobile network drops or tab reloads do not evict a participant immediately. The server marks the seat as temporarily disconnected with a bounded grace timer: returning with the same session token restores the seat and vote seamlessly, while expiry cleans up the seat and re-evaluates auto-reveal.',
+          body: 'Transient mobile dropouts or tab reloads do not evict a seat immediately. The server places the seat into a bounded grace window: reconnecting with the same session token restores vote and role seamlessly, while timeout expiry frees the seat and re-evaluates auto-reveal.',
         },
         {
           heading: '3. Deterministic Demo Bot Timer Cleanup',
-          body: 'Every simulated bot tracks its scheduled `setTimeout` handles per room. Manual round resets, bot toggles, or empty-room garbage collection cancel all pending timers immediately, preventing memory leaks and phantom state transitions.',
+          body: 'Each simulated bot registers its pending `setTimeout` handles against its room. Manual resets, bot toggles, or empty-room garbage collection cancel all active timers immediately—no memory leaks or phantom state transitions.',
         },
       ],
       liveMetricStatus: 'STATUS',
       liveMetricLatency: 'LATENCY',
       liveMetricRooms: 'ROOMS',
-      liveMetricConnections: 'WS CONNS',
+      liveMetricConnections: 'SOCKETS',
     },
     projects: {
-      header: 'PROJECT INDEX // DEPLOYMENTS',
-      subtitle: 'Live production systems and active engineering work.',
+      header: 'NODE REGISTRY // DEPLOYMENTS',
+      subtitle: 'Live systems on the wire and builds in progress.',
       openAction: 'OPEN ↗',
       inspectAction: 'INSPECT',
       items: [
@@ -400,7 +420,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'planningpoker.wiredaltgirl.xyz',
           status: 'LIVE',
           summary:
-            'Realtime Planning Poker built with Socket.IO and strict TypeScript: server-side vote hiding, reconnect grace periods, demo bots, and SVG QR invites.',
+            'Real-time Planning Poker built with Socket.IO and strict TypeScript: server-side vote hiding, reconnect grace, demo bots, and SVG QR invites.',
           stack: ['Node.js', 'Express', 'Socket.IO', 'TypeScript', 'React', 'Tailwind', 'Zod'],
           url: 'https://planningpoker.wiredaltgirl.xyz',
           command: 'poker',
@@ -411,7 +431,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'wiredaltgirl.xyz',
           status: 'LIVE',
           summary:
-            'This R&D hub: Wired OS hybrid CLI interface, full RU/EN bilingual support, and a cached Express 5 live telemetry proxy.',
+            'This console: Wired OS window shell with hybrid CLI, procedural network graphics, Web Audio ambient synth, and cached live telemetry.',
           stack: ['Node.js', 'Express 5', 'TypeScript', 'React', 'Vite', 'Tailwind'],
           url: 'https://wiredaltgirl.xyz',
           command: 'whoami',
@@ -422,7 +442,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'next_experiment',
           status: 'WIP',
           summary:
-            'Next focused microservice currently in design: centered on observability, low latency, and clean wire protocols.',
+            'Next focused networked service on the workbench: low overhead, clean wire protocol, and first-class observability.',
           stack: ['TypeScript', 'WebSockets', 'Telemetry'],
           command: 'labs',
         },
@@ -430,14 +450,14 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
     },
     labs: {
       header: 'LABS // R&D PIPELINE',
-      subtitle: 'Active prototypes and scoped ideas—no dead links, only honest build statuses.',
+      subtitle: 'Late-night prototypes and scoped ideas—zero dead links, only honest statuses.',
       items: [
         {
           id: 'LAB-01',
           title: 'edge-telemetry-probe',
           status: 'WIP',
           summary:
-            'Lightweight probe collecting p50/p95 HTTP and WebSocket latency metrics for personal nodes inside a fixed-size ring buffer.',
+            'Minimal daemon sampling p50/p95 HTTP and WebSocket latencies across personal nodes inside a fixed-size ring buffer.',
           focus: 'Observability / Low-overhead Node',
         },
         {
@@ -445,7 +465,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'crdt-scratchpad',
           status: 'PLANNED',
           summary:
-            'Minimal collaborative engineering scratchpad with offline merge semantics and ephemeral room lifecycles.',
+            'Ephemeral collaborative engineering scratchpad with offline conflict-free merges and self-expiring rooms.',
           focus: 'CRDT / Conflict-free Sync',
         },
         {
@@ -453,53 +473,60 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
           title: 'wired-svg-synth',
           status: 'PLANNED',
           summary:
-            'Procedural generator for wireframe topology diagrams, signal waves, and technical SVG illustrations.',
+            'Procedural vector generator for network topologies, power-line grids, and oscillograms for web interfaces.',
           focus: 'Procedural SVG / Creative Coding',
         },
       ],
     },
     identity: {
       header: 'IDENTITY // WHOAMI',
-      role: 'Full-Stack Engineer & Creative Technologist',
+      role: 'Full-Stack Engineer // Creative Technologist',
       bio: [
-        'I design and ship compact, reliable web systems end to end—from server-authoritative realtime protocols to crisp, responsive frontends.',
-        'I care about strict types, predictable failure modes, lean bundles, and distinctive interfaces where visual direction supports readability rather than getting in the way.',
+        'I build compact, resilient web systems end to end—from authoritative socket protocols down to crisp interface geometry, without bloated abstractions.',
+        'Drawn to strict TypeScript, honest telemetry, fast wire loops, and nocturnal interfaces rooted in early Net culture and the Wired.',
       ],
-      stackHeader: 'WORKING STACK (NO FAKE PERCENTAGES):',
+      stackHeader: 'TOOLCHAIN (NO FAKE PERCENTAGES):',
       stackCategories: {
         backend: 'Backend & Realtime',
-        frontend: 'Frontend & UI',
+        frontend: 'Frontend & Visuals',
         infra: 'Infra & Runtime',
       },
-      contactsHeader: 'DIRECT LINKS:',
+      contactsHeader: 'DIRECT CHANNELS:',
       githubLabel: 'GitHub',
       telegramLabel: 'Telegram',
-      nodeLabel: 'Deployment Node',
+      nodeLabel: 'Node',
     },
     sidebar: {
-      artTitle: 'art // wired_node.asc',
-      artCaption: 'SIGNAL LAYER // 60FPS VECTOR WIREFRAME',
-      telemetryTitle: 'net // live_telemetry',
+      artTitle: '◆ art // wired_wireframe.asc',
+      artCaption: 'CLOSE THE WORLD // OPEN THE NEXT',
+      artSubcaption: 'LAYER 07 · OVERHEAD POWER GRID',
+      telemetryTitle: '◆ net // live_telemetry',
       upstreamLabel: 'UPSTREAM',
-      statusLabel: 'STATE',
+      statusLabel: 'STATUS',
       latencyLabel: 'LATENCY',
-      roomsLabel: 'ACTIVE ROOMS',
-      connectionsLabel: 'WS CONNECTIONS',
+      roomsLabel: 'ROOMS',
+      connectionsLabel: 'SOCKETS',
       nodeBadgeLabel: 'NODE',
       lastCheckedLabel: 'CHECKED',
       refreshCta: '[ REFRESH ]',
-      quickLinksTitle: 'QUICK LINKS',
+      topologyLabels: {
+        client: 'CLI',
+        edge: 'MSK-1',
+        poker: 'POKER',
+        sockets: 'WS',
+      },
+      dspTitle: '◆ dsp // signal_freq.bin',
+      synthOffCta: '[ SYNTH: OFF ]',
+      synthOnCta: '[ SYNTH: ON ]',
+      dspModeIdle: 'CARRIER // 60FPS SPECTRUM',
+      dspModeAudio: 'WEB AUDIO // 55HZ HUM + FFT',
+      quickLinksTitle: 'DIRECT NODES',
       statuses: {
         online: 'ONLINE',
         degraded: 'DEGRADED',
         offline: 'OFFLINE',
-        checking: 'CHECKING...',
+        checking: 'SYNCING...',
       },
-    },
-    phase2Reserved: {
-      badge: 'PHASE 3 // SLOT RESERVED',
-      artPlaceholder: 'Animated 60fps vector wireframe wired_node.asc lands in Phase 3.',
-      telemetryPlaceholder: 'Live telemetry widget & quick links panel lands in Phase 3.',
     },
   },
 };

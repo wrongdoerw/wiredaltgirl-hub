@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #070709;
-  --color-surface: #0D0D12;
-  --color-surface-elevated: #12121A;
+  --color-canvas: #06050B;
+  --color-surface: #0B0914;
+  --color-surface-card: #100C1D;
   --color-crimson: #E11D48;
   --color-crimson-bright: #FF1E42;
   --color-violet: #7C3AED;
-  --color-violet-bright: #9333EA;
+  --color-violet-bright: #8B5CF6;
   --color-ink: #F1F5F9;
   --color-muted: #94A3B8;
 
@@ -18,7 +18,7 @@
 @layer base {
   html,
   body {
-    background-color: var(--color-canvas);
+    background-color: #06050B;
     color: var(--color-ink);
     font-family: var(--font-sans);
     overflow-x: hidden;
@@ -32,19 +32,68 @@
   }
 }
 
-/* Subtle dot-grid canvas backdrop kept ultra-low opacity for crisp text contrast. */
-.wired-canvas-bg {
-  background-color: #070709;
+/* Deep obsidian-violet backdrop with subtle dot-matrix & ultra-faint atmospheric radial tint. */
+.wired-backdrop {
+  background-color: #06050B;
   background-image:
-    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-  background-size: 24px 24px, 100% 4px;
+    radial-gradient(ellipse 65% 45% at 18% 12%, rgba(225, 29, 72, 0.09), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 24%, rgba(139, 92, 246, 0.11), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Faint CRT scanline overlay kept whisper-subtle so foreground text stays 100% crisp. */
+.wired-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Shared window manager pane styling (Concept 2 + Concept 3 fusion). */
+.wired-pane {
+  background-color: rgba(11, 9, 20, 0.94);
+  border-radius: 2px;
+}
+
+/* GPU-friendly pulsing halo for live status indicators & topology nodes. */
+@keyframes wired-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes wired-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-wired-pulse {
+  animation: wired-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-wired-flow {
+  animation: wired-dash-flow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wired-pulse,
+  .animate-wired-flow {
+    animation: none;
+  }
 }
 
 /* Minimal custom scrollbar for terminal and overflow panels. */
@@ -54,13 +103,13 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #070709;
+  background: #06050B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272736;
+  background: #27223B;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #E11D48;
+  background: #FF1E42;
 }

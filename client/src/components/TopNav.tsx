@@ -13,31 +13,32 @@ const NAV_TABS: readonly NavTabId[] = ['terminal', 'projects', 'labs', 'identity
 function WiredEmblem() {
   return (
     <svg
-      width="22"
-      height="22"
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className="shrink-0"
+      className="shrink-0 drop-shadow-[0_0_8px_rgba(255,30,66,0.45)]"
     >
       <rect
         x="1.5"
         y="1.5"
         width="21"
         height="21"
-        stroke="#E11D48"
-        strokeWidth="1.25"
+        stroke="#FF1E42"
+        strokeOpacity="0.85"
+        strokeWidth="1.2"
       />
       <path
-        d="M5 7.5L9.5 16.5L12 11.5L14.5 16.5L19 7.5"
+        d="M5 7.5L9.2 16.5L12 11.2L14.8 16.5L19 7.5"
         stroke="#F1F5F9"
         strokeWidth="1.4"
         strokeLinecap="square"
         strokeLinejoin="miter"
       />
-      <rect x="11" y="5" width="2" height="2" fill="#9333EA" />
-      <rect x="4" y="18" width="2" height="2" fill="#E11D48" />
-      <rect x="18" y="18" width="2" height="2" fill="#7C3AED" />
+      <rect x="11" y="4.5" width="2" height="2" fill="#8B5CF6" />
+      <rect x="4" y="18" width="2" height="2" fill="#FF1E42" />
+      <rect x="18" y="18" width="2" height="2" fill="#8B5CF6" />
     </svg>
   );
 }
@@ -61,10 +62,10 @@ function LiveClock() {
 
   return (
     <time
-      className="hidden font-mono text-xs tabular-nums text-[#94A3B8] sm:inline-block"
+      className="hidden font-mono text-xs tabular-nums text-slate-400 sm:inline-block"
       aria-label="Current UTC time"
     >
-      {timeText} <span className="text-[#7C3AED]">UTC</span>
+      {timeText} <span className="text-violet-400">UTC</span>
     </time>
   );
 }
@@ -73,39 +74,39 @@ export function TopNav({ activeTab, onSelectTab }: TopNavProps) {
   const { locale, toggleLocale, t } = useLocale();
 
   return (
-    <header className="w-full border-b border-[#E11D48]/60 bg-[#0D0D12]">
-      <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Left: Emblem + Domain + Live Node Status */}
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 w-full border-b border-rose-500/25 bg-[#090712]/90 backdrop-blur-sm">
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-2.5 px-4 py-2.5 sm:px-6 lg:px-8">
+        {/* Left: Emblem + Domain + Glowing Wired Status Pill */}
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => onSelectTab('terminal')}
             className="flex cursor-pointer items-center gap-2.5 text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42]"
           >
             <WiredEmblem />
-            <span className="font-mono text-sm font-semibold tracking-tight text-[#F1F5F9]">
+            <span className="font-mono text-sm font-semibold tracking-tight text-slate-100">
               {SITE_CONFIG.brand}
             </span>
           </button>
 
           <span
-            className="hidden h-3.5 w-px bg-white/15 sm:inline-block"
+            className="hidden h-3.5 w-px bg-violet-500/30 sm:inline-block"
             aria-hidden="true"
           />
 
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-[#94A3B8]">
-            <span
-              className="inline-block h-2 w-2 rounded-full bg-[#FF1E42]"
-              aria-hidden="true"
-            />
-            <span>{t.meta.onlineBadge}</span>
+          <span className="inline-flex items-center gap-2 rounded-[2px] border border-rose-500/35 bg-rose-500/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-rose-200 shadow-[0_0_14px_rgba(255,30,66,0.18)] sm:text-[11px]">
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="animate-wired-pulse absolute inline-flex h-full w-full rounded-full bg-[#FF1E42] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF1E42]" />
+            </span>
+            <span className="truncate">{t.meta.onlineBadge}</span>
           </span>
         </div>
 
-        {/* Center: Bracketed Navigation Tabs */}
+        {/* Center: Bracketed Workspace Tabs */}
         <nav
           aria-label="Primary navigation"
-          className="order-3 flex w-full flex-wrap items-center gap-1.5 border-t border-white/10 pt-2.5 lg:order-2 lg:w-auto lg:border-t-0 lg:pt-0"
+          className="order-3 flex w-full flex-wrap items-center gap-1.5 border-t border-violet-500/20 pt-2.5 lg:order-2 lg:w-auto lg:border-t-0 lg:pt-0"
         >
           {NAV_TABS.map((tabId) => {
             const isActive = activeTab === tabId;
@@ -115,10 +116,10 @@ export function TopNav({ activeTab, onSelectTab }: TopNavProps) {
                 type="button"
                 onClick={() => onSelectTab(tabId)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`cursor-pointer border px-2.5 py-1 font-mono text-xs tracking-wide transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42] ${
+                className={`cursor-pointer rounded-[2px] border px-2.5 py-1 font-mono text-xs tracking-wide transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42] ${
                   isActive
-                    ? 'border-[#E11D48] bg-[#E11D48]/15 text-[#F1F5F9]'
-                    : 'border-transparent text-[#94A3B8] hover:border-[#7C3AED]/60 hover:bg-[#7C3AED]/10 hover:text-[#F1F5F9]'
+                    ? 'border-rose-500/70 bg-rose-500/15 text-slate-100 shadow-[0_0_16px_rgba(225,29,72,0.18)]'
+                    : 'border-transparent text-slate-400 hover:border-violet-500/45 hover:bg-violet-500/10 hover:text-slate-100'
                 }`}
               >
                 {t.nav[tabId]}
@@ -127,35 +128,35 @@ export function TopNav({ activeTab, onSelectTab }: TopNavProps) {
           })}
         </nav>
 
-        {/* Right: Language Toggle + Live Clock */}
+        {/* Right: Instant RU / EN Toggle + Live Clock */}
         <div className="order-2 flex items-center gap-3 lg:order-3">
           <button
             type="button"
             onClick={toggleLocale}
             aria-label="Switch interface language between Russian and English"
-            className="cursor-pointer border border-[#7C3AED] bg-[#070709] px-2.5 py-1 font-mono text-xs transition-colors hover:border-[#9333EA] hover:bg-[#7C3AED]/15 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#9333EA]"
+            className="cursor-pointer rounded-[2px] border border-violet-500/45 bg-[#06050B]/90 px-2.5 py-1 font-mono text-xs transition-colors hover:border-violet-400 hover:bg-violet-500/15 focus:outline-none focus-visible:ring-1 focus-visible:ring-violet-400"
           >
-            <span className="text-[#94A3B8]">[</span>{' '}
+            <span className="text-slate-500">[</span>{' '}
             <span
               className={
                 locale === 'ru'
                   ? 'font-semibold text-[#FF1E42]'
-                  : 'text-[#94A3B8]'
+                  : 'text-slate-400'
               }
             >
               RU
             </span>{' '}
-            <span className="text-[#94A3B8]">/</span>{' '}
+            <span className="text-slate-500">/</span>{' '}
             <span
               className={
                 locale === 'en'
                   ? 'font-semibold text-[#FF1E42]'
-                  : 'text-[#94A3B8]'
+                  : 'text-slate-400'
               }
             >
               EN
             </span>{' '}
-            <span className="text-[#94A3B8]">]</span>
+            <span className="text-slate-500">]</span>
           </button>
 
           <LiveClock />

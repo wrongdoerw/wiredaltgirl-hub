@@ -1,12 +1,15 @@
 import { useCallback, useRef, useState } from 'react';
-import { TopNav } from './components/TopNav';
+import { LiveTelemetryPanel } from './components/LiveTelemetryPanel';
+import { NetworkBackground } from './components/NetworkBackground';
+import { SignalSpectrumPanel } from './components/SignalSpectrumPanel';
 import {
   TerminalWindow,
   type TerminalEntry,
   type TerminalEntryKind,
 } from './components/TerminalWindow';
+import { TopNav } from './components/TopNav';
+import { WiredWireframePanel } from './components/WiredWireframePanel';
 import { useTelemetry } from './hooks/useTelemetry';
-import { useLocale } from './i18n/LocaleContext';
 import type { NavTabId } from './i18n/translations';
 
 const MAX_TERMINAL_ENTRIES = 24;
@@ -43,7 +46,6 @@ function tabForCommandKind(kind: TerminalEntryKind): NavTabId | null {
 }
 
 export function App() {
-  const { t } = useLocale();
   const telemetry = useTelemetry();
 
   const [activeTab, setActiveTab] = useState<NavTabId>('terminal');
@@ -114,14 +116,17 @@ export function App() {
   );
 
   return (
-    <div className="wired-canvas-bg flex min-h-screen w-full flex-col text-[#F1F5F9]">
-      {/* Full-Width Top Navigation Bar */}
+    <div className="wired-backdrop relative flex min-h-screen w-full flex-col text-slate-100">
+      {/* Full-Viewport 60fps Network Node Constellation Canvas */}
+      <NetworkBackground />
+
+      {/* Sleek Wired OS Top Status Bar */}
       <TopNav activeTab={activeTab} onSelectTab={handleSelectTab} />
 
-      {/* Wired OS 2-Column Workspace (~68% Main Terminal / ~32% Reserved Right Sidebar) */}
-      <main className="w-full flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,68fr)_minmax(0,32fr)]">
-          {/* Left Main Window (~68% desktop) */}
+      {/* Wired OS Desktop Grid (~65% Left Terminal / ~35% Right 3 Live Panels) */}
+      <main className="relative z-10 w-full flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+        <div className="grid w-full grid-cols-1 items-start gap-5 xl:gap-6 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
+          {/* Main Left Window (~65% desktop) */}
           <TerminalWindow
             entries={entries}
             commandHistory={commandHistory}
@@ -130,34 +135,14 @@ export function App() {
             onExecute={executeCommand}
           />
 
-          {/* Right Sidebar Slot (~32% desktop) — Reserved for Phase 3 */}
+          {/* Right Sidebar (~35% desktop) — 3 Live Wired OS Panels */}
           <aside
-            aria-label="Right sidebar slot reserved for Phase 3"
-            className="flex min-w-0 flex-col gap-6"
+            aria-label="Wired OS telemetry and visual panels"
+            className="flex min-w-0 flex-col gap-5 xl:gap-6"
           >
-            <div className="border border-[#7C3AED]/45 bg-[#0D0D12]">
-              <div className="flex items-center justify-between border-b border-[#7C3AED]/35 bg-[#0A0A0F] px-4 py-2.5 font-mono text-xs text-[#94A3B8]">
-                <span>{t.sidebar.artTitle}</span>
-                <span className="text-[10px] text-[#9333EA]">
-                  {t.phase2Reserved.badge}
-                </span>
-              </div>
-              <div className="flex min-h-[220px] items-center justify-center p-5 text-center font-mono text-xs leading-relaxed text-[#94A3B8]/80">
-                {t.phase2Reserved.artPlaceholder}
-              </div>
-            </div>
-
-            <div className="border border-[#7C3AED]/45 bg-[#0D0D12]">
-              <div className="flex items-center justify-between border-b border-[#7C3AED]/35 bg-[#0A0A0F] px-4 py-2.5 font-mono text-xs text-[#94A3B8]">
-                <span>{t.sidebar.telemetryTitle}</span>
-                <span className="text-[10px] text-[#9333EA]">
-                  {t.phase2Reserved.badge}
-                </span>
-              </div>
-              <div className="flex min-h-[180px] items-center justify-center p-5 text-center font-mono text-xs leading-relaxed text-[#94A3B8]/80">
-                {t.phase2Reserved.telemetryPlaceholder}
-              </div>
-            </div>
+            <WiredWireframePanel />
+            <LiveTelemetryPanel telemetry={telemetry} />
+            <SignalSpectrumPanel />
           </aside>
         </div>
       </main>

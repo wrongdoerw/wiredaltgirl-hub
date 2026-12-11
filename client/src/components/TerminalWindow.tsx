@@ -45,10 +45,22 @@ interface TerminalWindowProps {
   onExecute: (rawInput: string) => void;
 }
 
-const COMPACT_ASCII_HEADER = [
-  '╔══════════════════════════════════════════════════════════╗',
-  '║  W I R E D A L T G I R L . X Y Z   //   W I R E D  O S  ║',
-  '╚══════════════════════════════════════════════════════════╝',
+const BANNER_WIRED = [
+  '██╗    ██╗██╗██████╗ ███████╗██████╗ ',
+  '██║    ██║██║██╔══██╗██╔════╝██╔══██╗',
+  '██║ █╗ ██║██║██████╔╝█████╗  ██║  ██║',
+  '██║███╗██║██║██╔══██╗██╔══╝  ██║  ██║',
+  '╚███╔███╔╝██║██║  ██║███████╗██████╔╝',
+  ' ╚══╝╚══╝ ╚═╝╚═╝  ╚═╝╚══════╝╚═════╝ ',
+].join('\n');
+
+const BANNER_ALT_GIRL = [
+  ' █████╗ ██╗    ████████╗    ██████╗ ██╗██████╗ ██╗    ',
+  '██╔══██╗██║    ╚══██╔══╝   ██╔════╝ ██║██╔══██╗██║    ',
+  '███████║██║       ██║      ██║  ███╗██║██████╔╝██║    ',
+  '██╔══██║██║       ██║      ██║   ██║██║██╔══██╗██║    ',
+  '██║  ██║██████╗   ██║      ╚██████╔╝██║██║  ██║██████╗',
+  '╚═╝  ╚═╝╚═════╝   ╚═╝       ╚═════╝ ╚═╝╚═╝  ╚═╝╚═════╝',
 ].join('\n');
 
 export function TerminalWindow({
@@ -69,7 +81,7 @@ export function TerminalWindow({
 
   const latestKind = entries[entries.length - 1]?.kind ?? null;
 
-  // Scroll latest command output into view after user-triggered updates (not initial page load).
+  // Scroll latest command output into view after user-triggered updates (not initial load).
   useEffect(() => {
     if (!didMountRef.current) {
       didMountRef.current = true;
@@ -174,46 +186,77 @@ export function TerminalWindow({
   return (
     <section
       aria-label="Interactive hybrid terminal"
-      className="flex min-w-0 flex-col border border-[#E11D48] bg-[#0D0D12]"
+      className="wired-pane flex min-w-0 flex-col border border-rose-500/40 shadow-[0_0_30px_rgba(225,29,72,0.12)]"
     >
-      {/* Window Title Bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-[#E11D48]/50 bg-[#0A0A0F] px-4 py-2.5 font-mono text-xs">
-        <span className="truncate text-[#F1F5F9]">
-          <span className="text-[#FF1E42]">◆</span>{' '}
-          {t.terminal.windowTitle.replace(/^◆\s*/, '')}
-        </span>
+      {/* Window Manager Title Bar */}
+      <div className="flex items-center justify-between gap-3 border-b border-rose-500/25 bg-[#080611]/95 px-4 py-2.5 font-mono text-xs">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="truncate text-slate-100">
+            <span className="text-[#FF1E42]">◆</span>{' '}
+            {t.terminal.windowTitle.replace(/^◆\s*/, '')}
+          </span>
+          <span className="hidden rounded-[2px] border border-violet-500/35 bg-violet-500/10 px-1.5 py-0.5 text-[10px] text-violet-300 sm:inline-block">
+            {t.terminal.ttyTag}
+          </span>
+        </div>
 
-        {/* Minimal Wired OS Window Indicators */}
+        {/* Minimal Wired WM Window Indicators */}
         <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 border border-white/25" />
-          <span className="h-2.5 w-2.5 border border-[#7C3AED]" />
-          <span className="h-2.5 w-2.5 border border-[#E11D48] bg-[#E11D48]/40" />
+          <span className="h-2.5 w-2.5 border border-slate-600/70" />
+          <span className="h-2.5 w-2.5 border border-violet-400/75" />
+          <span className="h-2.5 w-2.5 border border-[#FF1E42] bg-[#FF1E42]/45 shadow-[0_0_8px_rgba(255,30,66,0.5)]" />
         </div>
       </div>
 
       {/* Main Terminal Body */}
       <div className="space-y-5 p-5 sm:p-6">
-        {/* Compact ASCII / Wireframe Header & 1-line Manifesto */}
-        <div className="space-y-3 border-b border-white/10 pb-5">
-          <div className="overflow-x-auto">
-            <pre
-              aria-hidden="true"
-              className="hidden font-mono text-[11px] leading-tight text-[#E11D48] sm:block"
-            >
-              {COMPACT_ASCII_HEADER}
-            </pre>
-            <div className="border border-[#E11D48]/70 bg-[#070709] px-3 py-2 font-mono text-xs font-semibold tracking-widest text-[#FF1E42] sm:hidden">
-              WIREDALTGIRL.XYZ // WIRED OS
+        {/* Multi-Line ASCII Block-Pixel Banner + Crimson/Violet Signal Rules + Tagline */}
+        <div className="space-y-4 border-b border-violet-500/20 pb-5">
+          <div className="space-y-2.5">
+            {/* Top Signal Line */}
+            <div className="flex items-center gap-2" aria-hidden="true">
+              <span className="h-[1px] w-8 bg-[#FF1E42]" />
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-[#8B5CF6]/70 via-rose-500/30 to-transparent" />
+              <span className="font-mono text-[10px] tracking-[0.2em] text-violet-300/60">
+                0x2F71
+              </span>
             </div>
+
+            {/* Block-Pixel Banner: 1 row on wide screens, 2 clean stacked rows on narrow screens */}
+            <div
+              role="img"
+              aria-label="WIRED ALT GIRL"
+              className="flex flex-col gap-2 overflow-hidden py-1 xl:flex-row xl:items-center xl:gap-4"
+            >
+              <pre
+                aria-hidden="true"
+                className="font-mono text-[7px] leading-[1.08] text-[#FF1E42] drop-shadow-[0_0_10px_rgba(255,30,66,0.35)] sm:text-[8.5px] md:text-[9.5px] xl:text-[8.5px] 2xl:text-[9.5px]"
+              >
+                {BANNER_WIRED}
+              </pre>
+              <pre
+                aria-hidden="true"
+                className="font-mono text-[6px] leading-[1.08] text-violet-300 drop-shadow-[0_0_10px_rgba(139,92,246,0.32)] sm:text-[8px] md:text-[9px] xl:text-[8.5px] 2xl:text-[9.5px]"
+              >
+                {BANNER_ALT_GIRL}
+              </pre>
+            </div>
+
+            {/* Bottom Signal Line */}
+            <div
+              aria-hidden="true"
+              className="h-[1px] w-full bg-gradient-to-r from-[#FF1E42]/65 via-[#8B5CF6]/55 to-transparent"
+            />
           </div>
 
-          <p className="text-sm leading-relaxed text-[#94A3B8]">
+          {/* Sharp Underground 1-Line Manifesto */}
+          <p className="text-sm leading-relaxed text-slate-300">
             {t.terminal.manifesto}
           </p>
 
-          {/* Clickable Quick-Command Chips (Mobile & Mouse friendly) */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="font-mono text-[10px] tracking-widest text-[#94A3B8]">
+          {/* Tactile Clickable Quick-Command Chips */}
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-slate-400">
               {t.terminal.quickCommandsLabel}
             </span>
             {BUILTIN_COMMANDS.map((cmd) => {
@@ -223,10 +266,10 @@ export function TerminalWindow({
                   key={cmd}
                   type="button"
                   onClick={() => handleChipClick(cmd)}
-                  className={`cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42] ${
+                  className={`cursor-pointer rounded-[2px] border px-2.5 py-1 font-mono text-xs transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42] ${
                     isCurrent
-                      ? 'border-[#E11D48] bg-[#E11D48]/20 text-[#F1F5F9]'
-                      : 'border-white/15 bg-[#070709] text-[#94A3B8] hover:border-[#7C3AED] hover:bg-[#7C3AED]/15 hover:text-[#F1F5F9]'
+                      ? 'border-rose-500/75 bg-rose-500/20 text-slate-50 shadow-[0_0_14px_rgba(255,30,66,0.2)]'
+                      : 'border-violet-500/30 bg-[#080611]/90 text-slate-300 hover:border-violet-400/70 hover:bg-violet-500/15 hover:text-slate-50'
                   }`}
                 >
                   {cmd}
@@ -242,15 +285,15 @@ export function TerminalWindow({
             <div key={entry.id} className="space-y-2.5">
               {/* Echoed Command Line */}
               <div className="flex items-center gap-2 font-mono text-xs">
-                <span className="shrink-0 text-[#E11D48]">
+                <span className="shrink-0 text-[#FF1E42]">
                   {SITE_CONFIG.terminalPrompt}
                 </span>
-                <span className="break-all font-medium text-[#F1F5F9]">
+                <span className="break-all font-medium text-slate-100">
                   {entry.rawCommand}
                 </span>
               </div>
 
-              {/* Structured Command Output */}
+              {/* Structured Output */}
               <div>
                 {entry.kind === 'poker' && (
                   <FlagshipPokerCard telemetry={telemetry} />
@@ -275,12 +318,12 @@ export function TerminalWindow({
           ))}
         </div>
 
-        {/* Interactive Prompt Bar */}
-        <div className="border-t border-white/10 pt-5">
+        {/* Interactive Prompt Input Bar */}
+        <div className="border-t border-violet-500/20 pt-5">
           <form
             onSubmit={handleSubmit}
             onClick={() => inputRef.current?.focus()}
-            className="flex cursor-text flex-wrap items-center gap-2 border border-[#7C3AED]/60 bg-[#070709] px-3.5 py-2.5 transition-colors focus-within:border-[#FF1E42]"
+            className="flex cursor-text flex-wrap items-center gap-2 rounded-[2px] border border-violet-500/45 bg-[#06050B]/95 px-3.5 py-2.5 transition-colors focus-within:border-[#FF1E42]/80 focus-within:shadow-[0_0_18px_rgba(255,30,66,0.16)]"
           >
             <label
               htmlFor="wired-cli-input"
@@ -307,13 +350,13 @@ export function TerminalWindow({
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="w-full bg-transparent font-mono text-xs text-[#F1F5F9] placeholder:text-[#94A3B8]/55 focus:outline-none sm:text-sm"
+                className="w-full bg-transparent font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none sm:text-sm"
               />
 
               {inlineSuggestion && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 font-mono text-xs text-[#94A3B8]/40 sm:text-sm"
+                  className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 font-mono text-xs text-violet-300/45 sm:text-sm"
                 >
                   <span className="invisible">{inputValue}</span>
                   {inlineSuggestion}
@@ -324,13 +367,13 @@ export function TerminalWindow({
             <button
               type="submit"
               aria-label={t.terminal.runButtonLabel}
-              className="shrink-0 cursor-pointer border border-[#E11D48]/60 bg-[#E11D48]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F1F5F9] transition-colors hover:border-[#FF1E42] hover:bg-[#E11D48]/30 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42]"
+              className="shrink-0 cursor-pointer rounded-[2px] border border-rose-500/60 bg-rose-500/20 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-100 transition-colors hover:border-[#FF1E42] hover:bg-rose-500/35 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42]"
             >
               {t.terminal.runButtonLabel}
             </button>
           </form>
 
-          <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[#94A3B8]/80">
+          <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-400/80">
             <span>{t.terminal.autocompleteHint}</span>
             <span className="hidden tabular-nums sm:inline">
               {t.terminal.entriesCountLabel}: {entries.length}
