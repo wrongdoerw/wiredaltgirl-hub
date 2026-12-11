@@ -213,21 +213,6 @@ export function LabsView() {
 export function WhoamiView() {
   const { t } = useLocale();
 
-  const stackRows = [
-    {
-      label: t.identity.stackCategories.backend,
-      items: SITE_CONFIG.coreStackGroups.backend,
-    },
-    {
-      label: t.identity.stackCategories.frontend,
-      items: SITE_CONFIG.coreStackGroups.frontend,
-    },
-    {
-      label: t.identity.stackCategories.infra,
-      items: SITE_CONFIG.coreStackGroups.infra,
-    },
-  ] as const;
-
   return (
     <div className="space-y-4 rounded-[2px] border border-violet-500/35 bg-[#100C1D] p-4 sm:p-5">
       <div className="border-b border-violet-500/20 pb-3">
@@ -250,13 +235,13 @@ export function WhoamiView() {
         <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
           {t.identity.stackHeader}
         </div>
-        <div className="space-y-2">
-          {stackRows.map((row) => (
+        <div className="space-y-2.5">
+          {t.identity.stackGroups.map((row) => (
             <div
               key={row.label}
-              className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3"
+              className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3"
             >
-              <span className="w-40 shrink-0 font-mono text-xs text-slate-400">
+              <span className="shrink-0 font-mono text-xs text-slate-400 sm:w-52 sm:pt-0.5">
                 {row.label}:
               </span>
               <div className="flex flex-wrap gap-1.5">

@@ -93,11 +93,10 @@ export interface Dictionary {
     role: string;
     bio: readonly string[];
     stackHeader: string;
-    stackCategories: {
-      backend: string;
-      frontend: string;
-      infra: string;
-    };
+    stackGroups: readonly {
+      label: string;
+      items: readonly string[];
+    }[];
     contactsHeader: string;
     githubLabel: string;
     telegramLabel: string;
@@ -141,7 +140,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
   ru: {
     meta: {
       localeLabel: 'RU / EN',
-      onlineBadge: 'СИНХРОНИЗАЦИЯ С WIRED // MSK-1',
+      onlineBadge: 'SYNCED // LAYER-07',
       clockLabel: 'UTC',
     },
     nav: {
@@ -160,7 +159,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
       quickCommandsLabel: 'КОМАНДЫ:',
       autocompleteHint: 'Tab — дополнить · ↑↓ — история',
       runButtonLabel: 'ВВОД ↵',
-      entriesCountLabel: 'ЛОГ',
+      entriesCountLabel: 'ИСТОРИЯ',
       unknownCommandPrefix: 'Команда не найдена:',
       unknownCommandHint: 'Наберите `help`, чтобы открыть индекс доступных команд.',
       clearedNotice: 'Буфер оболочки очищен. Наберите `poker` или `help`.',
@@ -284,17 +283,22 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
     },
     identity: {
       header: 'ИДЕНТИЧНОСТЬ // WHOAMI',
-      role: 'Full-Stack Engineer // Creative Technologist',
+      role: 'Веб-разработка и real-time эксперименты',
       bio: [
-        'Собираю компактные, живучие веб-системы от сокетного протокола до последнего пикселя интерфейса — без раздутых фреймворков и лишних абстракций.',
-        'Люблю серверную авторитативность, строгий TypeScript, честную телеметрию и тёмные интерфейсы, вдохновлённые эпохой раннего веба и Wired.',
+        'В начале пути в веб-разработке. Сейчас погружаюсь в бэкенд, пробую нейронки в реальной разработке и собираю живые real-time пет-проекты.',
+        'Этот сайт — моя цифровая песочница и точка сборки для всего, что я делаю.',
       ],
       stackHeader: 'ИНСТРУМЕНТАРИЙ (БЕЗ ФЕЙКОВЫХ ПРОЦЕНТОВ):',
-      stackCategories: {
-        backend: 'Backend & Realtime',
-        frontend: 'Frontend & Visuals',
-        infra: 'Infra & Runtime',
-      },
+      stackGroups: [
+        {
+          label: 'База и универ',
+          items: ['Python', 'C++', 'Java', 'Go (база)', 'SQL', 'Arch Linux', 'Git'],
+        },
+        {
+          label: 'Пет-проекты (с AI-агентами)',
+          items: ['TypeScript', 'Node.js', 'Express', 'Socket.IO', 'React', 'Tailwind CSS'],
+        },
+      ],
       contactsHeader: 'ПРЯМЫЕ КАНАЛЫ:',
       githubLabel: 'GitHub',
       telegramLabel: 'Telegram',
@@ -315,15 +319,15 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
       refreshCta: '[ ОБНОВИТЬ ]',
       topologyLabels: {
         client: 'CLI',
-        edge: 'MSK-1',
+        edge: 'LAYER-07',
         poker: 'POKER',
         sockets: 'WS',
       },
       dspTitle: '◆ dsp // signal_freq.bin',
       synthOffCta: '[ СИНТ: ВЫКЛ ]',
       synthOnCta: '[ СИНТ: ВКЛ ]',
-      dspModeIdle: 'НЕСУЩАЯ // ВИЗУАЛИЗАЦИЯ 60FPS',
-      dspModeAudio: 'WEB AUDIO // 55HZ HUM + FFT',
+      dspModeIdle: 'НЕСУЩАЯ // GPU СПЕКТР 60FPS',
+      dspModeAudio: 'WEB AUDIO // 55HZ HUM ACTIVE',
       quickLinksTitle: 'ПРЯМЫЕ УЗЛЫ',
       statuses: {
         online: 'ONLINE',
@@ -337,7 +341,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
   en: {
     meta: {
       localeLabel: 'RU / EN',
-      onlineBadge: 'SYNCED TO THE WIRED // MSK-1',
+      onlineBadge: 'SYNCED // LAYER-07',
       clockLabel: 'UTC',
     },
     nav: {
@@ -356,7 +360,7 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
       quickCommandsLabel: 'COMMANDS:',
       autocompleteHint: 'Tab to autocomplete · ↑↓ history',
       runButtonLabel: 'RUN ↵',
-      entriesCountLabel: 'LOG',
+      entriesCountLabel: 'HISTORY',
       unknownCommandPrefix: 'Command not found:',
       unknownCommandHint: 'Run `help` to inspect the command index.',
       clearedNotice: 'Shell buffer cleared. Run `poker` or `help`.',
@@ -480,17 +484,22 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
     },
     identity: {
       header: 'IDENTITY // WHOAMI',
-      role: 'Full-Stack Engineer // Creative Technologist',
+      role: 'Web Dev & Real-Time Experiments',
       bio: [
-        'I build compact, resilient web systems end to end—from authoritative socket protocols down to crisp interface geometry, without bloated abstractions.',
-        'Drawn to strict TypeScript, honest telemetry, fast wire loops, and nocturnal interfaces rooted in early Net culture and the Wired.',
+        'Early in my web development journey. Currently diving into backend development, experimenting with AI workflows in practice, and building live real-time pet projects.',
+        'This site is my digital sandbox and home base for everything I ship.',
       ],
       stackHeader: 'TOOLCHAIN (NO FAKE PERCENTAGES):',
-      stackCategories: {
-        backend: 'Backend & Realtime',
-        frontend: 'Frontend & Visuals',
-        infra: 'Infra & Runtime',
-      },
+      stackGroups: [
+        {
+          label: 'Core & University',
+          items: ['Python', 'C++', 'Java', 'Go (basics)', 'SQL', 'Arch Linux', 'Git'],
+        },
+        {
+          label: 'Pet Projects (with AI)',
+          items: ['TypeScript', 'Node.js', 'Express', 'Socket.IO', 'React', 'Tailwind CSS'],
+        },
+      ],
       contactsHeader: 'DIRECT CHANNELS:',
       githubLabel: 'GitHub',
       telegramLabel: 'Telegram',
@@ -511,15 +520,15 @@ export const TRANSLATIONS: Record<Locale, Dictionary> = {
       refreshCta: '[ REFRESH ]',
       topologyLabels: {
         client: 'CLI',
-        edge: 'MSK-1',
+        edge: 'LAYER-07',
         poker: 'POKER',
         sockets: 'WS',
       },
       dspTitle: '◆ dsp // signal_freq.bin',
       synthOffCta: '[ SYNTH: OFF ]',
       synthOnCta: '[ SYNTH: ON ]',
-      dspModeIdle: 'CARRIER // 60FPS SPECTRUM',
-      dspModeAudio: 'WEB AUDIO // 55HZ HUM + FFT',
+      dspModeIdle: 'CARRIER // GPU SPECTRUM 60FPS',
+      dspModeAudio: 'WEB AUDIO // 55HZ HUM ACTIVE',
       quickLinksTitle: 'DIRECT NODES',
       statuses: {
         online: 'ONLINE',

@@ -52,7 +52,7 @@ export function FlagshipPokerCard({ telemetry }: FlagshipPokerCardProps) {
       : 'bg-slate-500';
 
   return (
-    <article className="relative overflow-hidden rounded-[2px] border border-violet-500/35 bg-[#100C1D] shadow-[0_0_26px_rgba(139,92,246,0.12)]">
+    <article className="relative overflow-hidden rounded-[2px] border border-violet-500/35 bg-[#100C1D]">
       {/* Top Crimson-to-Violet Signal Hairline */}
       <div
         aria-hidden="true"
@@ -99,7 +99,7 @@ export function FlagshipPokerCard({ telemetry }: FlagshipPokerCardProps) {
 
         {/* Live Telemetry Tiles */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611]/90 px-3 py-2.5 font-mono">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611] px-3 py-2.5 font-mono">
             <div className="text-[10px] tracking-[0.16em] text-slate-400">
               {t.flagship.liveMetricStatus}
             </div>
@@ -116,7 +116,7 @@ export function FlagshipPokerCard({ telemetry }: FlagshipPokerCardProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611]/90 px-3 py-2.5 font-mono">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611] px-3 py-2.5 font-mono">
             <div className="text-[10px] tracking-[0.16em] text-slate-400">
               {t.flagship.liveMetricLatency}
             </div>
@@ -127,7 +127,7 @@ export function FlagshipPokerCard({ telemetry }: FlagshipPokerCardProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611]/90 px-3 py-2.5 font-mono">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611] px-3 py-2.5 font-mono">
             <div className="text-[10px] tracking-[0.16em] text-slate-400">
               {t.flagship.liveMetricRooms}
             </div>
@@ -138,7 +138,7 @@ export function FlagshipPokerCard({ telemetry }: FlagshipPokerCardProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611]/90 px-3 py-2.5 font-mono">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#080611] px-3 py-2.5 font-mono">
             <div className="text-[10px] tracking-[0.16em] text-slate-400">
               {t.flagship.liveMetricConnections}
             </div>

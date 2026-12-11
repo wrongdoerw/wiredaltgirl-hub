@@ -5,8 +5,8 @@
 export const SITE_CONFIG = {
   brand: 'wiredaltgirl.xyz',
   terminalPrompt: 'guest@wiredaltgirl:~$',
-  nodeCode: 'MSK-1',
-  nodeProvider: 'Amvera Moscow-1',
+  nodeCode: 'LAYER-07',
+  nodeProvider: 'NODE // 01',
   telemetryEndpoint: '/api/telemetry',
   telemetryPollIntervalMs: 15_000,
   localeStorageKey: 'wiredaltgirl.locale',
@@ -14,9 +14,8 @@ export const SITE_CONFIG = {
   links: {
     siteUrl: 'https://wiredaltgirl.xyz',
     planningPokerUrl: 'https://planningpoker.wiredaltgirl.xyz',
-    // Replace these placeholders with your actual handles.
-    githubUrl: 'https://github.com/wiredaltgirl',
-    githubHandle: '@wiredaltgirl',
+    githubUrl: 'https://github.com/wrongdoerw',
+    githubHandle: '@wrongdoerw',
     telegramUrl: 'https://t.me/wiredaltgirl',
     telegramHandle: '@wiredaltgirl',
   },
@@ -30,10 +29,4 @@ export const SITE_CONFIG = {
     'Tailwind',
     'Zod',
   ] as const,
-
-  coreStackGroups: {
-    backend: ['Node.js', 'TypeScript', 'Express 5', 'Socket.IO', 'Zod', 'PostgreSQL'],
-    frontend: ['React', 'Vite', 'Tailwind CSS', 'SVG / Canvas', 'Strict TS'],
-    infra: ['Linux', 'Docker', 'Amvera MSK-1', 'Reverse Proxy', 'CI/CD'],
-  } as const,
 } as const;

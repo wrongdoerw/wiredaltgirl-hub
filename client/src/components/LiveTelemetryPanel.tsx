@@ -47,7 +47,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
       case 'client':
         return 'browser -> /api/telemetry';
       case 'edge':
-        return `${SITE_CONFIG.nodeProvider} (10s cache)`;
+        return `${SITE_CONFIG.nodeProvider} // 10s cache`;
       case 'poker':
         return `planningpoker.wiredaltgirl.xyz · ${
           data?.latencyMs != null ? `${data.latencyMs}ms` : statusLabel
@@ -64,10 +64,10 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
   return (
     <section
       aria-label="Live node telemetry"
-      className="wired-pane overflow-hidden border border-violet-500/35 shadow-[0_0_26px_rgba(139,92,246,0.12)]"
+      className="wired-pane overflow-hidden border border-violet-500/35"
     >
       {/* Panel Title Bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-violet-500/25 bg-[#080611]/95 px-3.5 py-2 font-mono text-xs">
+      <div className="flex items-center justify-between gap-2 border-b border-violet-500/25 bg-[#080611] px-3.5 py-2 font-mono text-xs">
         <span className="truncate text-slate-200">
           <span className="text-[#FF1E42]">◆</span>{' '}
           {t.sidebar.telemetryTitle.replace(/^◆\s*/, '')}
@@ -83,25 +83,15 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
       </div>
 
       <div className="space-y-3.5 p-4">
-        {/* Interactive Mini Network Topology SVG */}
+        {/* Interactive Mini Network Topology SVG (Zero Blur Filter Cost) */}
         <div className="rounded-[2px] border border-violet-500/25 bg-[#06050B] p-2.5">
           <svg
             viewBox="0 0 360 112"
             role="img"
-            aria-label="Live network topology from client through Moscow edge node to Planning Poker"
+            aria-label="Live network topology from client through Layer-07 node to Planning Poker"
             className="block h-auto w-full"
           >
-            <defs>
-              <filter id="topoGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="2.4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Subtle Grid Dots Inside Topology Box */}
+            {/* Subtle Grid Dots */}
             <g fill="#8B5CF6" fillOpacity="0.16">
               <circle cx="24" cy="18" r="1" />
               <circle cx="96" cy="18" r="1" />
@@ -160,7 +150,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
               </text>
             </g>
 
-            {/* Node 2: Amvera MSK-1 Edge Proxy */}
+            {/* Node 2: Layer-07 Proxy Node */}
             <g
               className="cursor-pointer"
               onMouseEnter={() => setHoveredNode('edge')}
@@ -183,7 +173,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
                 textAnchor="middle"
                 fill="#94A3B8"
                 fontFamily="JetBrains Mono, monospace"
-                fontSize="8.5"
+                fontSize="8"
               >
                 {t.sidebar.topologyLabels.edge}
               </text>
@@ -215,9 +205,9 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
                 fill="#100C1D"
                 stroke={hubColor}
                 strokeWidth="1.6"
-                filter="url(#topoGlow)"
               />
-              <circle cx="214" cy="56" r="5" fill={hubColor} filter="url(#topoGlow)" />
+              <circle cx="214" cy="56" r="8.5" fill={hubColor} fillOpacity="0.2" />
+              <circle cx="214" cy="56" r="4.5" fill={hubColor} />
               <text
                 x="214"
                 y="85"
@@ -314,7 +304,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2 font-mono">
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D]/90 px-3 py-2">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D] px-3 py-2">
             <div className="text-[10px] tracking-[0.14em] text-slate-400">
               {t.sidebar.statusLabel}
             </div>
@@ -322,7 +312,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
               <span
                 className={`inline-block h-1.5 w-1.5 rounded-full ${
                   isOnline
-                    ? 'bg-[#FF1E42] shadow-[0_0_8px_#FF1E42]'
+                    ? 'bg-[#FF1E42]'
                     : isDegraded
                       ? 'bg-[#8B5CF6]'
                       : 'bg-slate-500'
@@ -343,7 +333,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D]/90 px-3 py-2">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D] px-3 py-2">
             <div className="text-[10px] tracking-[0.14em] text-slate-400">
               {t.sidebar.latencyLabel}
             </div>
@@ -354,7 +344,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D]/90 px-3 py-2">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D] px-3 py-2">
             <div className="text-[10px] tracking-[0.14em] text-slate-400">
               {t.sidebar.roomsLabel}
             </div>
@@ -365,7 +355,7 @@ export function LiveTelemetryPanel({ telemetry }: LiveTelemetryPanelProps) {
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D]/90 px-3 py-2">
+          <div className="rounded-[2px] border border-violet-500/20 bg-[#100C1D] px-3 py-2">
             <div className="text-[10px] tracking-[0.14em] text-slate-400">
               {t.sidebar.connectionsLabel}
             </div>

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LiveTelemetryPanel } from './components/LiveTelemetryPanel';
 import { NetworkBackground } from './components/NetworkBackground';
 import { SignalSpectrumPanel } from './components/SignalSpectrumPanel';
@@ -11,8 +11,6 @@ import { TopNav } from './components/TopNav';
 import { WiredWireframePanel } from './components/WiredWireframePanel';
 import { useTelemetry } from './hooks/useTelemetry';
 import type { NavTabId } from './i18n/translations';
-
-const MAX_TERMINAL_ENTRIES = 24;
 
 function resolveCommandKind(normalized: string): TerminalEntryKind | 'clear' {
   switch (normalized) {
@@ -49,13 +47,23 @@ export function App() {
   const telemetry = useTelemetry();
 
   const [activeTab, setActiveTab] = useState<NavTabId>('terminal');
-  const [entries, setEntries] = useState<TerminalEntry[]>([
-    { id: 1, kind: 'poker', rawCommand: 'poker' },
-  ]);
+  const [activeEntry, setActiveEntry] = useState<TerminalEntry>({
+    id: 1,
+    kind: 'poker',
+    rawCommand: 'poker',
+  });
   const [commandHistory, setCommandHistory] = useState<string[]>(['poker']);
 
   const nextIdRef = useRef<number>(2);
   const cliInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Always start cleanly at the top of the viewport on initial load / refresh.
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
 
   const executeCommand = useCallback((rawInput: string) => {
     const trimmed = rawInput.trim();
@@ -72,17 +80,12 @@ export function App() {
     );
 
     if (resolved === 'clear') {
-      setEntries([{ id, kind: 'cleared', rawCommand: trimmed }]);
+      setActiveEntry({ id, kind: 'cleared', rawCommand: trimmed });
       setActiveTab('terminal');
       return;
     }
 
-    setEntries((prev) => {
-      const next = [...prev, { id, kind: resolved, rawCommand: trimmed }];
-      return next.length > MAX_TERMINAL_ENTRIES
-        ? next.slice(next.length - MAX_TERMINAL_ENTRIES)
-        : next;
-    });
+    setActiveEntry({ id, kind: resolved, rawCommand: trimmed });
 
     const syncedTab = tabForCommandKind(resolved);
     if (syncedTab) {
@@ -103,32 +106,36 @@ export function App() {
               ? 'labs'
               : 'whoami';
 
-      const latestKind = entries[entries.length - 1]?.kind;
-      if (latestKind !== targetCommand) {
+      if (activeEntry.kind !== targetCommand) {
         executeCommand(targetCommand);
       }
 
+      // If user clicked the sticky top nav while scrolled down, smoothly bring them to the selected view.
+      if (window.scrollY > 140) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       if (tab === 'terminal') {
-        cliInputRef.current?.focus();
+        cliInputRef.current?.focus({ preventScroll: true });
       }
     },
-    [entries, executeCommand],
+    [activeEntry.kind, executeCommand],
   );
 
   return (
     <div className="wired-backdrop relative flex min-h-screen w-full flex-col text-slate-100">
-      {/* Full-Viewport 60fps Network Node Constellation Canvas */}
+      {/* Isolated Full-Viewport 60fps Network Node Constellation Canvas */}
       <NetworkBackground />
 
-      {/* Sleek Wired OS Top Status Bar */}
+      {/* Permanently Sticky Opaque Wired OS Top Navigation Bar */}
       <TopNav activeTab={activeTab} onSelectTab={handleSelectTab} />
 
       {/* Wired OS Desktop Grid (~65% Left Terminal / ~35% Right 3 Live Panels) */}
-      <main className="relative z-10 w-full flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+      <main className="relative z-10 w-full flex-1 px-3 py-5 sm:px-6 lg:px-8 lg:py-6">
         <div className="grid w-full grid-cols-1 items-start gap-5 xl:gap-6 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
           {/* Main Left Window (~65% desktop) */}
           <TerminalWindow
-            entries={entries}
+            activeEntry={activeEntry}
             commandHistory={commandHistory}
             telemetry={telemetry}
             inputRef={cliInputRef}

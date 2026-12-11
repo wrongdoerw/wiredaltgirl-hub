@@ -1,7 +1,5 @@
 import {
-  useEffect,
   useMemo,
-  useRef,
   useState,
   type FormEvent,
   type KeyboardEvent,
@@ -38,7 +36,7 @@ export interface TerminalEntry {
 }
 
 interface TerminalWindowProps {
-  entries: readonly TerminalEntry[];
+  activeEntry: TerminalEntry;
   commandHistory: readonly string[];
   telemetry: TelemetryState;
   inputRef: RefObject<HTMLInputElement | null>;
@@ -64,7 +62,7 @@ const BANNER_ALT_GIRL = [
 ].join('\n');
 
 export function TerminalWindow({
-  entries,
+  activeEntry,
   commandHistory,
   telemetry,
   inputRef,
@@ -75,23 +73,6 @@ export function TerminalWindow({
   const [historyCursor, setHistoryCursor] = useState<number>(-1);
   const [draftBeforeHistory, setDraftBeforeHistory] = useState('');
   const [tabCycleIndex, setTabCycleIndex] = useState<number>(0);
-
-  const bottomAnchorRef = useRef<HTMLDivElement | null>(null);
-  const didMountRef = useRef(false);
-
-  const latestKind = entries[entries.length - 1]?.kind ?? null;
-
-  // Scroll latest command output into view after user-triggered updates (not initial load).
-  useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
-    bottomAnchorRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-    });
-  }, [entries]);
 
   const matchingCommands = useMemo(() => {
     const trimmed = inputValue.trim().toLowerCase();
@@ -180,16 +161,16 @@ export function TerminalWindow({
     setInputValue('');
     setHistoryCursor(-1);
     setTabCycleIndex(0);
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   };
 
   return (
     <section
       aria-label="Interactive hybrid terminal"
-      className="wired-pane flex min-w-0 flex-col border border-rose-500/40 shadow-[0_0_30px_rgba(225,29,72,0.12)]"
+      className="wired-pane flex min-w-0 flex-col border border-rose-500/40 shadow-[0_0_24px_rgba(225,29,72,0.1)]"
     >
       {/* Window Manager Title Bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-rose-500/25 bg-[#080611]/95 px-4 py-2.5 font-mono text-xs">
+      <div className="flex items-center justify-between gap-3 border-b border-rose-500/25 bg-[#080611] px-4 py-2.5 font-mono text-xs">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="truncate text-slate-100">
             <span className="text-[#FF1E42]">◆</span>{' '}
@@ -204,13 +185,13 @@ export function TerminalWindow({
         <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 border border-slate-600/70" />
           <span className="h-2.5 w-2.5 border border-violet-400/75" />
-          <span className="h-2.5 w-2.5 border border-[#FF1E42] bg-[#FF1E42]/45 shadow-[0_0_8px_rgba(255,30,66,0.5)]" />
+          <span className="h-2.5 w-2.5 border border-[#FF1E42] bg-[#FF1E42]/45" />
         </div>
       </div>
 
-      {/* Main Terminal Body */}
-      <div className="space-y-5 p-5 sm:p-6">
-        {/* Multi-Line ASCII Block-Pixel Banner + Crimson/Violet Signal Rules + Tagline */}
+      {/* Main Terminal Body (Natural Document Flow — Zero Nested Scroll Traps) */}
+      <div className="space-y-5 p-4 sm:p-6">
+        {/* Multi-Line ASCII Block-Pixel Banner + Signal Rules + Tagline */}
         <div className="space-y-4 border-b border-violet-500/20 pb-5">
           <div className="space-y-2.5">
             {/* Top Signal Line */}
@@ -222,7 +203,7 @@ export function TerminalWindow({
               </span>
             </div>
 
-            {/* Block-Pixel Banner: 1 row on wide screens, 2 clean stacked rows on narrow screens */}
+            {/* Block-Pixel Banner */}
             <div
               role="img"
               aria-label="WIRED ALT GIRL"
@@ -230,13 +211,13 @@ export function TerminalWindow({
             >
               <pre
                 aria-hidden="true"
-                className="font-mono text-[7px] leading-[1.08] text-[#FF1E42] drop-shadow-[0_0_10px_rgba(255,30,66,0.35)] sm:text-[8.5px] md:text-[9.5px] xl:text-[8.5px] 2xl:text-[9.5px]"
+                className="font-mono text-[6.5px] leading-[1.08] text-[#FF1E42] [text-shadow:0_0_10px_rgba(255,30,66,0.3)] sm:text-[8.5px] md:text-[9.5px] xl:text-[8.5px] 2xl:text-[9.5px]"
               >
                 {BANNER_WIRED}
               </pre>
               <pre
                 aria-hidden="true"
-                className="font-mono text-[6px] leading-[1.08] text-violet-300 drop-shadow-[0_0_10px_rgba(139,92,246,0.32)] sm:text-[8px] md:text-[9px] xl:text-[8.5px] 2xl:text-[9.5px]"
+                className="font-mono text-[5.5px] leading-[1.08] text-violet-300 [text-shadow:0_0_10px_rgba(139,92,246,0.28)] sm:text-[8px] md:text-[9px] xl:text-[8.5px] 2xl:text-[9.5px]"
               >
                 {BANNER_ALT_GIRL}
               </pre>
@@ -260,16 +241,16 @@ export function TerminalWindow({
               {t.terminal.quickCommandsLabel}
             </span>
             {BUILTIN_COMMANDS.map((cmd) => {
-              const isCurrent = latestKind === cmd;
+              const isCurrent = activeEntry.kind === cmd;
               return (
                 <button
                   key={cmd}
                   type="button"
                   onClick={() => handleChipClick(cmd)}
-                  className={`cursor-pointer rounded-[2px] border px-2.5 py-1 font-mono text-xs transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42] ${
+                  className={`cursor-pointer rounded-[2px] border px-2.5 py-1.5 font-mono text-xs transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1E42] sm:py-1 ${
                     isCurrent
-                      ? 'border-rose-500/75 bg-rose-500/20 text-slate-50 shadow-[0_0_14px_rgba(255,30,66,0.2)]'
-                      : 'border-violet-500/30 bg-[#080611]/90 text-slate-300 hover:border-violet-400/70 hover:bg-violet-500/15 hover:text-slate-50'
+                      ? 'border-rose-500/75 bg-rose-500/20 text-slate-50'
+                      : 'border-violet-500/30 bg-[#080611] text-slate-300 hover:border-violet-400/70 hover:bg-violet-500/15 hover:text-slate-50'
                   }`}
                 >
                   {cmd}
@@ -279,51 +260,47 @@ export function TerminalWindow({
           </div>
         </div>
 
-        {/* Terminal Command Output Feed */}
-        <div className="space-y-5" role="log" aria-live="polite">
-          {entries.map((entry) => (
-            <div key={entry.id} className="space-y-2.5">
-              {/* Echoed Command Line */}
-              <div className="flex items-center gap-2 font-mono text-xs">
-                <span className="shrink-0 text-[#FF1E42]">
-                  {SITE_CONFIG.terminalPrompt}
-                </span>
-                <span className="break-all font-medium text-slate-100">
-                  {entry.rawCommand}
-                </span>
-              </div>
+        {/* Single Clean Active Stage (No Nested Scrollbox, Full Page Scrolls Freely) */}
+        <div className="space-y-2.5" role="region" aria-live="polite">
+          {/* Echoed Active Command Line */}
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <span className="shrink-0 text-[#FF1E42]">
+              {SITE_CONFIG.terminalPrompt}
+            </span>
+            <span className="break-all font-medium text-slate-100">
+              {activeEntry.rawCommand}
+            </span>
+          </div>
 
-              {/* Structured Output */}
-              <div>
-                {entry.kind === 'poker' && (
-                  <FlagshipPokerCard telemetry={telemetry} />
-                )}
-                {entry.kind === 'help' && (
-                  <HelpView onRunCommand={handleChipClick} />
-                )}
-                {entry.kind === 'projects' && (
-                  <ProjectsView onRunCommand={handleChipClick} />
-                )}
-                {entry.kind === 'labs' && <LabsView />}
-                {entry.kind === 'whoami' && <WhoamiView />}
-                {entry.kind === 'cleared' && <ClearedView />}
-                {entry.kind === 'unknown' && (
-                  <UnknownCommandView
-                    rawCommand={entry.rawCommand}
-                    onRunHelp={() => handleChipClick('help')}
-                  />
-                )}
-              </div>
-            </div>
-          ))}
+          {/* Active Command Output */}
+          <div key={activeEntry.id}>
+            {activeEntry.kind === 'poker' && (
+              <FlagshipPokerCard telemetry={telemetry} />
+            )}
+            {activeEntry.kind === 'help' && (
+              <HelpView onRunCommand={handleChipClick} />
+            )}
+            {activeEntry.kind === 'projects' && (
+              <ProjectsView onRunCommand={handleChipClick} />
+            )}
+            {activeEntry.kind === 'labs' && <LabsView />}
+            {activeEntry.kind === 'whoami' && <WhoamiView />}
+            {activeEntry.kind === 'cleared' && <ClearedView />}
+            {activeEntry.kind === 'unknown' && (
+              <UnknownCommandView
+                rawCommand={activeEntry.rawCommand}
+                onRunHelp={() => handleChipClick('help')}
+              />
+            )}
+          </div>
         </div>
 
         {/* Interactive Prompt Input Bar */}
         <div className="border-t border-violet-500/20 pt-5">
           <form
             onSubmit={handleSubmit}
-            onClick={() => inputRef.current?.focus()}
-            className="flex cursor-text flex-wrap items-center gap-2 rounded-[2px] border border-violet-500/45 bg-[#06050B]/95 px-3.5 py-2.5 transition-colors focus-within:border-[#FF1E42]/80 focus-within:shadow-[0_0_18px_rgba(255,30,66,0.16)]"
+            onClick={() => inputRef.current?.focus({ preventScroll: true })}
+            className="flex cursor-text flex-wrap items-center gap-2 rounded-[2px] border border-violet-500/45 bg-[#06050B] px-3.5 py-2.5 transition-colors focus-within:border-[#FF1E42]/80"
           >
             <label
               htmlFor="wired-cli-input"
@@ -332,7 +309,7 @@ export function TerminalWindow({
               {SITE_CONFIG.terminalPrompt}
             </label>
 
-            <div className="relative flex min-w-[160px] flex-1 items-center">
+            <div className="relative flex min-w-[140px] flex-1 items-center">
               <input
                 ref={inputRef}
                 id="wired-cli-input"
@@ -376,10 +353,9 @@ export function TerminalWindow({
           <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-400/80">
             <span>{t.terminal.autocompleteHint}</span>
             <span className="hidden tabular-nums sm:inline">
-              {t.terminal.entriesCountLabel}: {entries.length}
+              {t.terminal.entriesCountLabel}: {commandHistory.length}
             </span>
           </div>
-          <div ref={bottomAnchorRef} />
         </div>
       </div>
     </section>

@@ -21,7 +21,7 @@
     background-color: #06050B;
     color: var(--color-ink);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   code,
@@ -32,34 +32,34 @@
   }
 }
 
-/* Deep obsidian-violet backdrop with subtle dot-matrix & ultra-faint atmospheric radial tint. */
+/* Deep obsidian-violet backdrop with subtle dot-matrix texture (scroll-friendly, no fixed attachment). */
 .wired-backdrop {
   background-color: #06050B;
   background-image:
-    radial-gradient(ellipse 65% 45% at 18% 12%, rgba(225, 29, 72, 0.09), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 82% 24%, rgba(139, 92, 246, 0.11), transparent 70%),
-    radial-gradient(rgba(148, 163, 184, 0.085) 1px, transparent 1px);
+    radial-gradient(ellipse 65% 45% at 18% 10%, rgba(225, 29, 72, 0.08), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 20%, rgba(139, 92, 246, 0.1), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
-/* Faint CRT scanline overlay kept whisper-subtle so foreground text stays 100% crisp. */
+/* Faint CRT scanline overlay kept whisper-subtle on an isolated compositor layer. */
 .wired-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.018) 0px,
-    rgba(255, 255, 255, 0.018) 1px,
+    rgba(255, 255, 255, 0.016) 0px,
+    rgba(255, 255, 255, 0.016) 1px,
     transparent 1px,
     transparent 4px
   );
 }
 
-/* Shared window manager pane styling (Concept 2 + Concept 3 fusion). */
+/* Crisp opaque window pane surface (avoids expensive per-frame alpha/blur compositing during fast scroll). */
 .wired-pane {
-  background-color: rgba(11, 9, 20, 0.94);
+  background-color: #0B0914;
   border-radius: 2px;
 }
 
-/* GPU-friendly pulsing halo for live status indicators & topology nodes. */
+/* GPU-composited pulsing halo for live status indicators & topology nodes. */
 @keyframes wired-pulse {
   0%,
   100% {
@@ -81,8 +81,77 @@
   }
 }
 
+/* Pure GPU-composited spectrum bar keyframes (transform: scaleY only, zero JS intervals). */
+@keyframes wired-bar-a {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+  }
+  28% {
+    transform: scaleY(0.86);
+  }
+  54% {
+    transform: scaleY(0.4);
+  }
+  78% {
+    transform: scaleY(0.95);
+  }
+}
+
+@keyframes wired-bar-b {
+  0%,
+  100% {
+    transform: scaleY(0.68);
+  }
+  32% {
+    transform: scaleY(0.24);
+  }
+  62% {
+    transform: scaleY(0.92);
+  }
+  84% {
+    transform: scaleY(0.36);
+  }
+}
+
+@keyframes wired-bar-c {
+  0%,
+  100% {
+    transform: scaleY(0.34);
+  }
+  24% {
+    transform: scaleY(0.76);
+  }
+  50% {
+    transform: scaleY(0.18);
+  }
+  74% {
+    transform: scaleY(0.88);
+  }
+}
+
+.wired-spectrum-bar {
+  transform-origin: bottom center;
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.wired-spectrum-bar-a {
+  animation-name: wired-bar-a;
+}
+
+.wired-spectrum-bar-b {
+  animation-name: wired-bar-b;
+}
+
+.wired-spectrum-bar-c {
+  animation-name: wired-bar-c;
+}
+
 .animate-wired-pulse {
   animation: wired-pulse 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 .animate-wired-flow {
@@ -91,7 +160,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-wired-pulse,
-  .animate-wired-flow {
+  .animate-wired-flow,
+  .wired-spectrum-bar {
     animation: none;
   }
 }

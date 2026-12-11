@@ -10,7 +10,24 @@ interface GraphNode {
   tag?: string;
 }
 
-const FLOATING_TAGS = ['NODE_0x2F71', 'LAYER // 07', 'EDGE_MSK1', 'SIG_0x9A'] as const;
+const FLOATING_TAGS = ['NODE_0x2F71', 'LAYER // 07', 'NODE_01', 'SIG_0x9A'] as const;
+
+function createGlowSprite(colorRgba: string): HTMLCanvasElement {
+  const size = 32;
+  const sprite = document.createElement('canvas');
+  sprite.width = size;
+  sprite.height = size;
+  const sCtx = sprite.getContext('2d');
+  if (sCtx) {
+    const half = size / 2;
+    const grad = sCtx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, colorRgba);
+    grad.addColorStop(1, 'rgba(6, 5, 11, 0)');
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, size, size);
+  }
+  return sprite;
+}
 
 export function NetworkBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -21,12 +38,15 @@ export function NetworkBackground() {
       return;
     }
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) {
       return;
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const crimsonSprite = createGlowSprite('rgba(255, 30, 66, 0.34)');
+    const violetSprite = createGlowSprite('rgba(139, 92, 246, 0.32)');
+
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -34,18 +54,17 @@ export function NetworkBackground() {
     let rafId = 0;
 
     const buildNodes = () => {
-      const targetCount = Math.max(22, Math.min(46, Math.floor((width * height) / 34000)));
+      const targetCount = Math.max(20, Math.min(40, Math.floor((width * height) / 38000)));
       const next: GraphNode[] = [];
 
       for (let i = 0; i < targetCount; i++) {
-        // Deterministic pseudo-random distribution so initial layout is balanced across viewport.
         const seedA = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
         const seedB = Math.sin(i * 93.9898 + 19.137) * 24634.6345;
         const rx = seedA - Math.floor(seedA);
         const ry = seedB - Math.floor(seedB);
 
         const angle = (i * 2.39996) % (Math.PI * 2);
-        const speed = 0.14 + (i % 5) * 0.035;
+        const speed = 0.14 + (i % 5) * 0.032;
         const isCrimson = i % 3 === 0;
 
         next.push({
@@ -53,7 +72,7 @@ export function NetworkBackground() {
           y: ry * height,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          radius: i < 4 ? 2.6 : 1.4 + (i % 3) * 0.45,
+          radius: i < 4 ? 2.5 : 1.4 + (i % 3) * 0.45,
           tone: isCrimson ? 'crimson' : 'violet',
           tag: i < FLOATING_TAGS.length ? FLOATING_TAGS[i] : undefined,
         });
@@ -77,7 +96,7 @@ export function NetworkBackground() {
     const renderFrame = (animate: boolean) => {
       ctx.clearRect(0, 0, width, height);
 
-      const linkDistance = width < 768 ? 135 : 185;
+      const linkDistance = width < 768 ? 130 : 180;
       const linkDistSq = linkDistance * linkDistance;
 
       if (animate) {
@@ -108,15 +127,14 @@ export function NetworkBackground() {
 
           if (distSq < linkDistSq) {
             const strength = 1 - Math.sqrt(distSq) / linkDistance;
-            const alpha = strength * 0.2;
-            const edgeColor =
+            const alpha = strength * 0.19;
+            ctx.strokeStyle =
               a.tone === 'crimson' && b.tone === 'crimson'
                 ? `rgba(255, 30, 66, ${alpha.toFixed(3)})`
                 : a.tone === 'crimson' || b.tone === 'crimson'
-                  ? `rgba(196, 62, 168, ${(alpha * 0.92).toFixed(3)})`
+                  ? `rgba(196, 62, 168, ${(alpha * 0.9).toFixed(3)})`
                   : `rgba(139, 92, 246, ${alpha.toFixed(3)})`;
 
-            ctx.strokeStyle = edgeColor;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -125,53 +143,39 @@ export function NetworkBackground() {
         }
       }
 
-      // Draw glowing nodes & subtle floating coordinate labels.
+      // Draw cached glow sprites + crisp cores (zero per-frame gradient allocations).
       ctx.font = '10px "JetBrains Mono", monospace';
       for (const node of nodes) {
         const isCrimson = node.tone === 'crimson';
-
-        // Soft ambient halo
-        const haloRadius = node.radius * 5.2;
-        const grad = ctx.createRadialGradient(
-          node.x,
-          node.y,
-          0,
-          node.x,
-          node.y,
-          haloRadius,
+        const haloSize = node.radius * 10;
+        const sprite = isCrimson ? crimsonSprite : violetSprite;
+        ctx.drawImage(
+          sprite,
+          node.x - haloSize * 0.5,
+          node.y - haloSize * 0.5,
+          haloSize,
+          haloSize,
         );
-        grad.addColorStop(
-          0,
-          isCrimson ? 'rgba(255, 30, 66, 0.34)' : 'rgba(139, 92, 246, 0.32)',
-        );
-        grad.addColorStop(1, 'rgba(6, 5, 11, 0)');
 
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, haloRadius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Crisp node core
         ctx.fillStyle = isCrimson
-          ? 'rgba(255, 30, 66, 0.8)'
+          ? 'rgba(255, 30, 66, 0.82)'
           : 'rgba(139, 92, 246, 0.78)';
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Tagged anchor node reticle & faint floating coordinates
         if (node.tag) {
           ctx.strokeStyle = isCrimson
-            ? 'rgba(255, 30, 66, 0.25)'
-            : 'rgba(139, 92, 246, 0.25)';
+            ? 'rgba(255, 30, 66, 0.24)'
+            : 'rgba(139, 92, 246, 0.24)';
           ctx.lineWidth = 0.75;
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 5, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.fillStyle = isCrimson
-            ? 'rgba(255, 120, 146, 0.28)'
-            : 'rgba(167, 139, 250, 0.28)';
+            ? 'rgba(255, 120, 146, 0.26)'
+            : 'rgba(167, 139, 250, 0.26)';
           ctx.fillText(node.tag, node.x + 11, node.y + 3);
         }
       }
@@ -198,7 +202,7 @@ export function NetworkBackground() {
       }
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
@@ -206,16 +210,19 @@ export function NetworkBackground() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:strict] [will-change:transform]"
+    >
       <canvas ref={canvasRef} className="block h-full w-full opacity-85" />
 
-      {/* Whisper-faint CRT scanlines */}
+      {/* Whisper-faint CRT scanlines on the same isolated layer */}
       <div className="wired-scanlines absolute inset-0" />
 
-      {/* Restrained static corner coordinates */}
+      {/* Restrained corner coordinates inside the isolated fixed layer */}
       <div className="hidden font-mono text-[10px] tracking-[0.22em] text-violet-300/20 lg:block">
-        <span className="fixed bottom-3 left-4">NODE_0x2F71 // LAYER 07</span>
-        <span className="fixed bottom-3 right-4">PROTOCOL // WIRED_OS</span>
+        <span className="absolute bottom-3 left-4">NODE_0x2F71 // LAYER 07</span>
+        <span className="absolute bottom-3 right-4">PROTOCOL // WIRED_OS</span>
       </div>
     </div>
   );
